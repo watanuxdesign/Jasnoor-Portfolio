@@ -16,7 +16,7 @@
 :root{
   --paper:#F2F2EE; --ink:#0D0D0D; --volt:#FF6B1A; --lime:#C6F23A; --neon:#33D65A; --sage:#CDD3CB; --night:#050506;
   --sans:"Inter Tight", "Helvetica Neue", Arial, sans-serif; --mono:"JB Mono", ui-monospace, Menlo, monospace; --tech:"Chakra", "Inter Tight", sans-serif;
-  --L:15;
+  --L:15; --g:4vw;
 }
 *{box-sizing:border-box}
 html,body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip}
@@ -85,13 +85,13 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 /* ===== SCENE 01 · SIGNAL (white, data dissolve) ===== */
 #s1{background:radial-gradient(120% 90% at 50% 40%, #FFFFFF 0%, #F2F2EE 55%, #E7E7E2 100%); z-index:4}
 .s1-cam{position:absolute; inset:0; transform-origin:50% 50%; will-change:transform}
-.name{position:absolute; left:0; right:0; top:50%; translate:0 -54%; margin:0; display:flex; justify-content:space-between; padding:0 2.2vw; pointer-events:none;
-  font-weight:800; font-size:clamp(64px, 15.2vw, 260px); line-height:.8; letter-spacing:-.065em; color:var(--ink)}
+.name{position:absolute; left:0; right:0; top:50%; translate:0 -54%; margin:0; display:flex; justify-content:space-between; padding:0 var(--g); pointer-events:none;
+  font-weight:800; font-size:clamp(64px, 15.2vw, 260px); line-height:.8; letter-spacing:-.065em; color:var(--ink); z-index:3}
 .name span{display:block; will-change:transform}
 .name .ln{display:block; overflow:hidden; padding:.06em .02em}
-.obj{position:absolute; left:50%; top:50%; --ph:min(76svh, 132vw); width:calc(var(--ph) * .5 * 1.62); height:calc(var(--ph) * 1.1); translate:-50% -50%; z-index:2}
+.obj{position:absolute; left:50%; top:47%; --ph:min(76svh, 132vw); width:calc(var(--ph) * .5 * 1.62); height:calc(var(--ph) * 1.1); translate:-50% -50%; z-index:2}
 .obj canvas{width:100%; height:100%; display:block}
-.lbl{position:absolute; z-index:3; font-family:var(--mono); font-size:clamp(9px,.74vw,11.5px); line-height:1.32; text-transform:uppercase; max-width:30ch}
+.lbl{position:absolute; z-index:4; font-family:var(--mono); font-size:clamp(9px,.74vw,11.5px); line-height:1.32; text-transform:uppercase; max-width:30ch}
 .lbl p{margin:0}
 .lbl mark{background:var(--volt); color:#111; padding:1px 4px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
 .lbl ol{list-style:none; margin:0; padding:0; counter-reset:n}
@@ -100,9 +100,9 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 .l1{left:calc(50% - var(--ph,76svh) * .52); top:21%}
 .l2{left:calc(50% + var(--ph,76svh) * .1); top:62%; max-width:32ch}
 .l2 p + p{margin-top:.7em}
-.role{position:absolute; left:2.4vw; bottom:6.5svh; z-index:3; max-width:34ch; font-size:clamp(13px,1.05vw,16px); line-height:1.4; font-weight:500}
+.role{position:absolute; left:var(--g); bottom:6.5svh; z-index:3; max-width:34ch; font-size:clamp(13px,1.05vw,16px); line-height:1.4; font-weight:500}
 .role small{display:block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:#555; margin-bottom:8px; font-weight:400}
-.slate{position:absolute; right:2.4vw; bottom:6.5svh; z-index:3; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; text-align:right; line-height:1.6; color:#333}
+.slate{position:absolute; right:var(--g); bottom:6.5svh; z-index:3; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; text-align:right; line-height:1.6; color:#333}
 
 /* ===== SCENE 02 · SYSTEM (sage, dot matrix, poster rollers) ===== */
 #s2{background:#F7F7F4; z-index:3}
@@ -154,7 +154,7 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 #s3{background:#F7F7F4; z-index:5; clip-path:polygon(var(--ax) 100%, var(--bx) 100%, var(--dx) 0%, var(--cx) 0%); --ax:118%; --bx:120%; --cx:140%; --dx:142%}
 .slash-edge{position:absolute; inset:0; z-index:30; pointer-events:none}
 .xr{filter:grayscale(1) contrast(1.35) brightness(1.06)}
-.s3-h{position:absolute; z-index:8; right:4vw; bottom:7svh; margin:0; text-align:right; font-family:var(--tech); font-weight:700; text-transform:uppercase; font-size:clamp(30px,4.6vw,78px); line-height:.98; letter-spacing:-.005em}
+.s3-h{position:absolute; z-index:8; right:var(--g); bottom:7svh; margin:0; text-align:right; font-family:var(--tech); font-weight:700; text-transform:uppercase; font-size:clamp(30px,4.6vw,78px); line-height:.98; letter-spacing:-.005em}
 .s3-h .ln{display:block; overflow:hidden}
 .s3-h .ln > span{display:inline-block}
 .note{position:absolute; z-index:8; font-family:var(--mono); font-size:11.5px; line-height:1.5; max-width:31ch; color:#222}
@@ -170,7 +170,7 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 .spec .fr.y{border-color:#D9E81C}
 .spec .fr::after{content:attr(data-l); position:absolute; left:-3px; top:-22px; font-family:var(--mono); font-size:10px; text-transform:uppercase; background:var(--neon); color:#062; padding:3px 6px; white-space:nowrap}
 .spec .fr.y::after{background:#D9E81C; color:#222}
-.s3-top{position:absolute; left:3vw; top:7svh; z-index:8; font-family:var(--mono); font-size:11px; text-transform:uppercase}
+.s3-top{position:absolute; left:var(--g); top:9svh; z-index:8; font-family:var(--mono); font-size:11px; text-transform:uppercase}
 .mf-note{right:4vw; top:14svh; max-width:34ch}
 .iso-wrap{position:absolute; inset:0; perspective:1600px; perspective-origin:50% 38%; z-index:4}
 .iso{position:absolute; left:42%; top:52%; width:min(620px, 52vw); aspect-ratio:1100/760; translate:-50% -50%; transform-style:preserve-3d; transform:rotateX(56deg) rotateZ(-36deg)}
@@ -182,6 +182,9 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 .ly .tag::before{content:""; position:absolute; right:100%; top:50%; width:18px; height:1.5px; background:#111}
 .dpp-note{right:4vw; top:16svh}
 .sup-wrap{position:absolute; left:4vw; top:13svh; width:min(900px, 62vw); aspect-ratio:1100/1116; max-height:76svh; z-index:4; transform-origin:62% 48%}
+.sup-wrap{overflow:hidden; border:1.5px solid #111; background:#fff}
+.sup-in{position:absolute; inset:0; transform-origin:62% 48%; will-change:transform}
+html[data-theme="dark"] .sup-wrap{border-color:#3a3a3a; background:#111}
 .sup-wrap .base{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; border:1.5px solid #111}
 .sup-wrap{--x:56%; --y:38%; --w:34%; --h:20%}
 .sup-wrap .colr{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; clip-path:inset(var(--y) calc(100% - var(--x) - var(--w)) calc(100% - var(--y) - var(--h)) var(--x))}
@@ -192,8 +195,8 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 
 /* ===== SCENE 04 · NIGHT (black, glowing cut-outs, annotations) ===== */
 #s4{background:var(--night); color:#fff; z-index:6; clip-path:circle(var(--iris,0%) at var(--ix,62%) var(--iy,48%))}
-.hexes{position:absolute; top:7svh; left:3vw; right:3vw; display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; color:#bbb; z-index:3}
-.s4-title{position:absolute; left:3vw; top:13svh; z-index:6; margin:0; font-weight:200; font-size:clamp(52px,7.4vw,128px); line-height:.9; letter-spacing:-.04em}
+.hexes{position:absolute; top:9svh; left:var(--g); right:var(--g); display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; color:#bbb; z-index:3}
+.s4-title{position:absolute; left:var(--g); top:13svh; z-index:6; margin:0; font-weight:200; font-size:clamp(52px,7.4vw,128px); line-height:.9; letter-spacing:-.04em}
 .s4-title em{display:block; font-style:italic; font-weight:300; font-size:.2em; letter-spacing:0; margin:.8em 0 0 .3em; color:#cfcfcf; line-height:1.3}
 .ncam{position:absolute; left:0; top:0; height:100%; width:300vw; transform-origin:0 0; will-change:transform; z-index:4}
 .branch{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible}
@@ -211,7 +214,7 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 .n2{left:56%; top:56%} .n2 .tile{width:28vw; aspect-ratio:1140/990}
 .n3{left:72%; top:44%} .n3 .tile{width:19vw; aspect-ratio:520/692}
 .n4{left:88%; top:54%} .n4 .tile{width:32vw; aspect-ratio:508/336}
-.cap{position:absolute; z-index:8; right:3vw; bottom:8svh; width:min(360px,30vw); font-size:15px; line-height:1.5}
+.cap{position:absolute; z-index:8; right:var(--g); bottom:8svh; width:min(360px,30vw); font-size:15px; line-height:1.5}
 .cap .k{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:#aaa; display:block; margin-bottom:10px}
 .cap h3{font-weight:300; font-size:clamp(28px,2.6vw,42px); margin:0 0 10px; letter-spacing:-.03em; line-height:1}
 .cap p{margin:0 0 16px; color:#d6d6d6}
@@ -335,7 +338,7 @@ html[data-theme="dark"] .end .cred{color:#8a8a86}
   .end h2 span{white-space:nowrap}
   .end .row{display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:stretch}
   .end .mail{grid-column:1/-1; font-size:21px; margin:0 0 6px; padding-bottom:4px; justify-self:start}
-  .end .btn{min-height:48px; display:flex; align-items:center; justify-content:center; padding:12px; font-size:12px}
+  .end .btn{min-height:48px; display:flex; align-items:center; justify-content:center; padding:12px 8px; font-size:11px; white-space:nowrap}
   .end .cred{bottom:calc(66px + env(safe-area-inset-bottom)); left:6vw; right:6vw; gap:3px}
   .end .cred{flex-direction:column; gap:4px}
   .lb{padding:60px 12px}
@@ -366,16 +369,16 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
 <div class="hud" id="hud" aria-label="Viewfinder">
   <a class="brand" href="#top" data-go="0"><b>jasnoor</b><i aria-hidden="true"></i><span class="sub">Product designer · AI &amp; complex systems</span></a>
   <ol class="chap" aria-label="Chapters">
-    <li><a href="#s1" data-go="0" class="on">01 Signal</a></li>
-    <li><a href="#s2" data-go="1.75">02 Selected</a></li>
-    <li><a href="#s3" data-go="5.4">03 Specimen</a></li>
-    <li><a href="#s4" data-go="10.3">04 Night</a></li>
+    <li><a href="#s1" data-go="0" class="on">01 Intro</a></li>
+    <li><a href="#s2" data-go="1.75">02 Consumer</a></li>
+    <li><a href="#s3" data-go="5.4">03 Systems</a></li>
+    <li><a href="#s4" data-go="10.3">04 Lab</a></li>
     <li><a href="#contact" data-go="15">Contact</a></li>
   </ol>
   <div class="tr"><button class="thm" id="thm" type="button" aria-pressed="false" aria-label="Switch to dark theme"><i aria-hidden="true"></i><span id="thmt">Dark</span></button><a class="v1" href="mailto:jasnoorsaini50@gmail.com" aria-label="Email Jasnoor"><span>jasnoorsaini50@gmail.com</span> ↗</a></div>
   <div class="hint" id="hint"><span class="rec" aria-hidden="true"></span>Scroll to roll the film <em>↓</em></div>
   <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Turn sound off"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndt">Sound on</span></button>
-  <div class="tc" id="tc" aria-hidden="true">SC.01 SIGNAL<br>00:00:00:00</div>
+  <div class="tc" id="tc" aria-hidden="true">01 Intro<br>00:00:00:00</div>
   <div class="bar" id="bar"></div>
 </div>
 <div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -403,21 +406,20 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
         <li><mark>0x05 STRUCTURE FOUND. LOADING...</mark></li>
       </ol></div>
       <div class="lbl l2" id="l2">
-        <p><mark>Complex products look permanent.</mark></p>
-        <p><mark>They are not.</mark></p>
-        <p><mark>Underneath every dense workflow is a structure waiting to be found.</mark></p>
-        <p><mark>I find it.</mark></p>
-        <p><mark>Then I design the simplest path through it.</mark></p>
+        <p><mark>Dense products hide simple systems.</mark></p>
+        <p><mark>I look for the structure underneath,</mark></p>
+        <p><mark>then design the shortest path through it,</mark></p>
+        <p><mark>and stay with it until it ships.</mark></p>
       </div>
     </div>
     <p class="role" id="role"><small>Product designer · Bengaluru</small>I design digital products for AI, complex systems and emerging tech, and build things that make sense.</p>
-    <div class="slate" id="slate" aria-hidden="true">Portfolio_V2.mov<br>Dir. Jasnoor Saini<br>12.97°N 77.59°E</div>
+    <div class="slate" id="slate" aria-hidden="true">Design portfolio · 2026<br>Dir. Jasnoor Saini<br>Bengaluru · 12.97°N 77.59°E</div>
    </div>
   </section>
 
   <!-- SCENE 02 · SYSTEM -->
   <section class="scene" id="s2" aria-label="Selected work, part one">
-    <div class="s3-top" aria-hidden="true">Selected work · 01–02</div>
+    <div class="s3-top" aria-hidden="true">02 · Consumer products · cases 01–02</div>
     <div class="beat" id="b-pg">
       <div class="shots" id="pgrow">
         <figure class="shot"><img src="../assets/pgr-x-v-player.webp" alt="PG Plus lecture player with practice questions under the video" loading="lazy" decoding="async"><figcaption>Practice under every lecture</figcaption></figure>
@@ -446,16 +448,16 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
 
   <!-- SCENE 03 · SPECIMEN -->
   <section class="scene" id="s3" aria-label="Selected work, part two">
-    <div class="s3-top" aria-hidden="true">Specimen 03 · inside the product</div>
+    <div class="s3-top" aria-hidden="true">03 · Research &amp; B2B systems · cases 03–05</div>
     <div class="beat" id="b-mf">
       <div class="mf-row" id="mfrow">
         <div class="spec" id="spA"><img class="xr" src="../assets/mf-home.webp" alt="" loading="lazy" decoding="async"><img class="col" src="../assets/mf-home.webp" alt="mfine home screen" loading="lazy" decoding="async"><span class="fr" data-l="Task: find a service"></span></div>
         <div class="spec" id="spB"><img class="xr" src="../assets/mf-self.webp" alt="" loading="lazy" decoding="async"><img class="col" src="../assets/mf-self.webp" alt="mfine self-check screen" loading="lazy" decoding="async"><span class="fr y" data-l="Self-check: 50% finish"></span></div>
         <div class="spec" id="spC"><img class="xr" src="../assets/mf-order.webp" alt="" loading="lazy" decoding="async"><img class="col" src="../assets/mf-order.webp" alt="mfine order medicine screen" loading="lazy" decoding="async"><span class="fr" data-l="Order medicine"></span></div>
       </div>
-      <h2 class="s3-h" id="mfh" aria-label="Inside: the drop-off. Above: the fix."><span class="ln"><span>Inside: the drop-off.</span></span><span class="ln"><span>Above: the fix.</span></span></h2>
+      <h2 class="s3-h" id="mfh" aria-label="Where patients stopped. What we changed."><span class="ln"><span>Where patients stopped.</span></span><span class="ln"><span>What we changed.</span></span></h2>
       <div class="note mf-note" id="mfn">
-        <span class="k">Case 03 / 05 · mfine · usability study · 2021</span>
+        <span class="k">Case 03 / 05 · mfine · Usability study · 2021</span>
         <h3>Why half of patients couldn’t finish a self-check, and the fixes it led to</h3>
         <p>I moderated sessions across consultations, self-checks and medicine ordering, then traced each drop-off to a specific design fix.</p>
         <ul class="pills"><li>Self-check: 50% completion</li><li>Average task: 85%</li></ul>
@@ -464,25 +466,25 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
     </div>
     <div class="beat" id="b-dpp">
       <div class="iso-wrap"><div class="iso" id="iso">
-        <div class="ly l1x" id="ly1"><div class="card"><img src="../assets/dpp-list.webp" alt="Passport list with lifecycle-assessment status" loading="lazy" decoding="async"></div><span class="tag">01 · Input: one record</span></div>
-        <div class="ly l2x" id="ly2"><div class="card"><img src="../assets/dpp-report.webp" alt="Internal impact report generated from the record" loading="lazy" decoding="async"></div><span class="tag">02 · Report + buyer PDF</span></div>
-        <div class="ly qr" id="ly3"><div class="card"><img src="../assets/dpp-public.webp" alt="Public product passport page behind the QR code" loading="lazy" decoding="async"></div><span class="tag">03 · Public QR page</span></div>
+        <div class="ly l1x" id="ly1"><div class="card"><img src="../assets/dpp-list.webp" alt="Passport list with lifecycle-assessment status" loading="lazy" decoding="async"></div></div>
+        <div class="ly l2x" id="ly2"><div class="card"><img src="../assets/dpp-report.webp" alt="Internal impact report generated from the record" loading="lazy" decoding="async"></div></div>
+        <div class="ly qr" id="ly3"><div class="card"><img src="../assets/dpp-public.webp" alt="Public product passport page behind the QR code" loading="lazy" decoding="async"></div></div>
       </div></div>
       <div class="note dpp-note" id="dppn">
-        <span class="k">Case 04 / 05 · GreenStitch · 2026 · exploded view</span>
+        <span class="k">Case 04 / 05 · GreenStitch · 2026</span>
         <h3>Enter supply-chain data once, publish it three ways: report, buyer PDF and QR page</h3>
         <p>Exporters enter supply-chain data once, in any order. It becomes an internal report, a buyer-ready PDF and a public page behind the QR code.</p>
-        <ul class="pills"><li>3 outputs from 1 record</li><li>6 sections, any order</li></ul>
+        <ul class="pills"><li>1 record → report, PDF, QR page</li><li>6 sections, any order</li></ul>
         <a class="go" href="https://essential-simplicity-836146.framer.app/dpp" target="_blank" rel="noopener">Open case study <b>↗</b></a>
       </div>
     </div>
     <div class="beat" id="b-sup">
       <div class="sup-wrap" id="supw">
-        <img class="base xr" src="../assets/sc-dash.webp" alt="Supplier scorecard dashboard: score today versus predicted score" loading="lazy" decoding="async">
-        <img class="colr" src="../assets/sc-dash.webp" alt="" loading="lazy" decoding="async"><img class="act" id="act" src="../assets/sc-action.webp" alt="Action panel: one criterion with the points it unlocks" loading="lazy" decoding="async"><div class="scan" id="scan"></div>
+        <div class="sup-in" id="supin"><img class="base xr" src="../assets/sc-dash.webp" alt="Supplier scorecard dashboard: score today versus predicted score" loading="lazy" decoding="async">
+        <img class="colr" src="../assets/sc-dash.webp" alt="" loading="lazy" decoding="async"><img class="act" id="act" src="../assets/sc-action.webp" alt="Action panel: one criterion with the points it unlocks" loading="lazy" decoding="async"><div class="scan" id="scan"></div></div>
       </div>
       <div class="note sup-note" id="supn">
-        <span class="k">Case 05 / 05 · GreenStitch · extreme close-up</span>
+        <span class="k">Case 05 / 05 · GreenStitch · 2025</span>
         <h3>From a score to a to-do list: suppliers see which fix earns them the most points</h3>
         <p>Brands score suppliers across three tiers on their own criteria, backed by evidence. Each open gap shows the points it is worth.</p>
         <ul class="pills"><li>Each gap shows its points</li><li>EN · PT · TR</li></ul>
@@ -493,20 +495,20 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
   </section>
 
   <!-- SCENE 04 · NIGHT -->
-  <section class="scene" id="s4" aria-label="Other works, experience and contact">
+  <section class="scene" id="s4" aria-label="Side projects, experience and contact">
     <div class="hexes" aria-hidden="true"><span>#0C111D</span><span>#141914</span><span>#F4F4F4</span><span>#FF6B1A</span><span>#33D65A</span><span>#FFFFFF</span></div>
     <div class="beat" id="b-ow">
-      <h2 class="s4-title" id="s4t">Other<br>&nbsp;&nbsp;Works<em>(experiments in AI, motion<br>and concepts; tap to play)</em></h2>
+      <h2 class="s4-title" id="s4t">The<br>&nbsp;&nbsp;Lab<em>(side projects in AI, motion<br>and interaction; tap any to play)</em></h2>
       <div class="ncam" id="ncam">
       </div>
       <div class="capset" id="caps"></div>
     </div>
     <div class="beat" id="b-xp">
       <div class="xp" id="xp">
-        <span class="k">The larger system · experience</span>
-        <h3>Four years, one way of working</h3>
+        <span class="k">Experience</span>
+        <h3>3+ years, one way of working</h3>
         <ol>
-          <li><b>Founding Product Designer · GreenStitch</b><span>Mar 2025 – Apr 2026</span><i>Sole designer: Digital Product Passport, supplier scorecards, ESG analytics and AI-assisted BRSR/GHG reporting.</i></li>
+          <li><b>Product Designer I (sole designer) · GreenStitch</b><span>Mar 2025 – Apr 2026</span><i>Sole designer: Digital Product Passport, supplier scorecards, ESG analytics and AI-assisted BRSR/GHG reporting.</i></li>
           <li><b>Product Designer · QBS Learning</b><span>Aug 2023 – Feb 2025</span><i>Redesigned a high-scale content management system; unified UI patterns; mentored design interns.</i></li>
           <li><b>UI/UX Designer · Aakash + BYJU'S</b><span>Jul 2022 – Aug 2023</span><i>Purchase ratio +48%, engagement +45%, and PG Plus brought in-house.</i></li>
           <li><b>B.Des, UX Design · Chitkara School of Design</b><span>2019 – 2023</span><i>CGPA 9.3 / 10.</i></li>
@@ -516,17 +518,17 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
     </div>
     <div class="end" id="contact">
       <img class="px" id="endpx" src="../assets/stamp.webp" alt="" aria-hidden="true">
-      <span class="k">End card · contact</span>
+      <span class="k">05 · Contact</span>
       <h2><span>Have a role</span><span>in mind? <mark>Let's talk.</mark></span></h2>
       <div class="row">
         <a class="mail" href="mailto:jasnoorsaini50@gmail.com">jasnoorsaini50@gmail.com</a>
         <button class="btn" type="button" id="copy">Copy email</button>
         <a class="btn" href="https://www.linkedin.com/in/noorjas2000/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn solid" href="../assets/Jasnoor_Saini_Product_Designer_Resume.pdf" download>Resume PDF ↓</a>
-        <a class="btn" href="../">Version 1 ↗</a>
+        <a class="btn" href="../">Classic portfolio ↗</a>
       </div>
       <p class="sr" id="copied" role="status"></p>
-      <div class="cred"><span>Directed, designed and built by Jasnoor Saini</span><span>Bengaluru · 2026</span><span>Portfolio V2 · cinematic exploration</span></div>
+      <div class="cred"><span>Directed, designed and built by Jasnoor Saini</span><span>Bengaluru · 2026</span><span>Jasnoor Saini · Design portfolio</span></div>
     </div>
   </section>
  </div>
@@ -764,7 +766,7 @@ document.addEventListener('click', e=>{ if(!SND.live) return; if (e.target.close
 
 /* ---------- HUD helpers ---------- */
 const chapA=[...document.querySelectorAll('.chap a')], tc=$('#tc'), bar=$('#bar');
-const SC=[[0,'SC.01 Signal','#111','#F2F2EE'],[1.2,'SC.02 Selected','#111','#F2F2EE'],[4.6,'SC.03 Specimen','#111','#F2F2EE'],[9.9,'SC.04 Night','#fff','#111'],[14.3,'End card','#111','#F2F2EE']];
+const SC=[[0,'01 Intro','#111','#F2F2EE'],[1.2,'02 Consumer','#111','#F2F2EE'],[4.6,'03 Systems','#111','#F2F2EE'],[9.9,'04 Lab','#fff','#111'],[14.3,'05 Contact','#111','#F2F2EE']];
 let lastT = 0, lastK = 0, lastL = 15;
 const CUES = [[1.0,'lens'],[4.3,'slash'],[9.65,'iris'],[14.25,'end']];
 function hud(t,L){
@@ -886,7 +888,7 @@ tl.to('#pgrow', {y:0, autoAlpha:1, duration:.5, ease:'power3.out'}, 1.3)
   .to('#supw', {'--w':'34%','--h':'20%', duration:.3, ease:'power2.out'}, 8.7)
   .to('#supw', {'--x':'56%','--y':'38%', duration:.5, ease:'power1.inOut'}, 9.0)
   .to('#supn', {autoAlpha:1, x:0, duration:.35}, 8.8)
-  .to('#supw', {scale:()=>mob()?1.9:2.3, duration:.55, ease:'power2.inOut'}, 9.3)
+  .to('#supin', {scale:()=>mob()?1.9:2.3, duration:.55, ease:'power2.inOut'}, 9.3)
   .to('#act', {opacity:1, duration:.2}, 9.45)
   .to('#supn', {autoAlpha:0, duration:.25}, 9.55)
 
