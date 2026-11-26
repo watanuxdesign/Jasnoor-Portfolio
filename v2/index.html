@@ -29,17 +29,17 @@ button{font:inherit; color:inherit}
 /* ---------- HUD: the camera's viewfinder, always on top ---------- */
 .hud{position:fixed; inset:0; z-index:50; pointer-events:none; font-family:var(--mono); font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--hud,#111); transition:color .5s}
 .hud > *{position:absolute; pointer-events:auto}
-.hud .brand{top:calc(18px + env(safe-area-inset-top)); left:calc(20px + env(safe-area-inset-left)); display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:500}
-.hud .brand b{background:var(--hud,#111); color:var(--hudbg,#F2F2EE); padding:3px 7px 2px; font-weight:500; border-radius:2px; transition:background .5s,color .5s}
+.hud .brand{top:calc(14px + env(safe-area-inset-top)); height:28px; left:calc(20px + env(safe-area-inset-left)); display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:500}
+.hud .brand b{display:inline-flex; align-items:center; height:28px; background:var(--hud,#111); color:var(--hudbg,#F2F2EE); padding:0 10px; font-weight:500; border-radius:2px; transition:background .5s,color .5s}
 .hud .brand i{display:inline-block; width:44px; height:12px; background:
   linear-gradient(90deg,currentColor 0 4px,transparent 4px 6px,currentColor 6px 8px,transparent 8px 12px,currentColor 12px 16px,transparent 16px 20px,currentColor 20px 22px,transparent 22px 26px,currentColor 26px 32px,transparent 32px 36px,currentColor 36px 38px,transparent 38px)}
-.hud .chap{top:16px; left:50%; translate:-50% 0; display:flex; gap:2px; list-style:none; margin:0; padding:0}
-.hud .chap a{display:block; padding:6px 9px; text-decoration:none; opacity:.45; border-radius:2px; transition:opacity .3s, background .3s}
+.hud .chap{top:calc(14px + env(safe-area-inset-top)); left:50%; translate:-50% 0; display:flex; align-items:center; gap:4px; list-style:none; margin:0; padding:0}
+.hud .chap a{white-space:nowrap; display:inline-flex; align-items:center; height:28px; padding:0 10px; text-decoration:none; opacity:.62; border-radius:2px; transition:opacity .3s, background .3s}
 .hud .chap a.on{opacity:1; background:var(--hud,#111); color:var(--hudbg,#F2F2EE)}
 .hud .chap a:hover{opacity:1}
-.hud .tr{top:calc(13px + env(safe-area-inset-top)); right:calc(20px + env(safe-area-inset-right)); display:flex; align-items:center; gap:14px}
+.hud .tr{top:calc(14px + env(safe-area-inset-top)); height:28px; right:calc(20px + env(safe-area-inset-right)); display:flex; align-items:center; gap:14px}
 .hud .v1{text-decoration:none}
-.hud .thm{display:flex; align-items:center; gap:7px; background:transparent; border:1px solid currentColor; border-radius:999px; padding:5px 11px 5px 8px; font:inherit; color:inherit; letter-spacing:.06em; text-transform:uppercase; cursor:pointer}
+.hud .thm{display:flex; align-items:center; gap:7px; background:transparent; border:1px solid currentColor; border-radius:999px; height:28px; padding:0 11px 0 8px; font:inherit; color:inherit; letter-spacing:.06em; text-transform:uppercase; cursor:pointer}
 .hud .thm:hover{background:var(--hud,#111); color:var(--hudbg,#F2F2EE)}
 .hud .thm i{width:11px; height:11px; border-radius:50%; border:1.5px solid currentColor; background:linear-gradient(90deg, currentColor 50%, transparent 50%)}
 .hud .v1 span{border-bottom:1px solid currentColor}
@@ -282,7 +282,7 @@ html[data-theme="dark"] .end .cred{color:#8a8a86}
 
 /* ---------- mobile composition ---------- */
 @media (max-width:760px){
-  .hud .chap{display:none}
+  .hud .chap{display:flex; gap:0; font-size:9px; letter-spacing:.01em; left:auto; right:calc(58px + env(safe-area-inset-right)); translate:none} .hud .chap a{padding:0 5px; height:34px} .hud .chap .ar{display:none} .hud .v1{display:none} .hud .brand b{padding:0 8px}
   .hud .brand i{display:none}
   .hud .brand .sub{display:none}
   .hud .tr{gap:8px; right:12px} .hud .thm span{display:none} .hud .thm{padding:6px}
@@ -368,12 +368,11 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
 
 <div class="hud" id="hud" aria-label="Viewfinder">
   <a class="brand" href="#top" data-go="0"><b>jasnoor</b><i aria-hidden="true"></i><span class="sub">Product designer · AI &amp; complex systems</span></a>
-  <ol class="chap" aria-label="Chapters">
-    <li><a href="#s1" data-go="0" class="on">01 Intro</a></li>
-    <li><a href="#s2" data-go="1.75">02 Consumer</a></li>
-    <li><a href="#s3" data-go="5.4">03 Systems</a></li>
-    <li><a href="#s4" data-go="10.3">04 Lab</a></li>
-    <li><a href="#contact" data-go="15">Contact</a></li>
+  <ol class="chap" aria-label="Sections">
+    <li><a href="#s2" data-go="1.75" data-k="1,2">Projects</a></li>
+    <li><a href="#s4" data-go="10.3" data-k="3">Play</a></li>
+    <li><a href="../assets/Jasnoor_Saini_Product_Designer_Resume.pdf" target="_blank" rel="noopener" data-k="">Resume<span class="ar"> ↗</span></a></li>
+    <li><a href="#contact" data-go="15" data-k="4">Contact</a></li>
   </ol>
   <div class="tr"><button class="thm" id="thm" type="button" aria-pressed="false" aria-label="Switch to dark theme"><i aria-hidden="true"></i><span id="thmt">Dark</span></button><a class="v1" href="mailto:jasnoorsaini50@gmail.com" aria-label="Email Jasnoor"><span>jasnoorsaini50@gmail.com</span> ↗</a></div>
   <div class="hint" id="hint"><span class="rec" aria-hidden="true"></span>Scroll to roll the film <em>↓</em></div>
@@ -394,17 +393,6 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
     <div class="s1-cam" id="s1cam">
       <h1 class="name" aria-label="Jasnoor Saini"><span class="ln"><span id="n1">Jasnoor</span></span><span class="ln"><span id="n2">Saini</span></span></h1>
       <div class="obj" id="obj"><canvas id="px" role="img" aria-label="A layered product system: data, a chart, a supplier list and a score, dissolving into pixels"></canvas></div>
-      <div class="lbl l1" id="l1" aria-hidden="true"><ol>
-        <li><mark># CASE INDEX - JASNOOR_SAINI</mark></li>
-        <li><mark>ROLE: PRODUCT_DESIGNER</mark></li>
-        <li><mark>FIELD: AI / COMPLEX SYSTEMS</mark></li>
-        <li><mark>&nbsp;</mark></li>
-        <li><mark>0x01 AAKASH: PURCHASE RATIO +48%</mark></li>
-        <li><mark>0x02 AAKASH: ENGAGEMENT +45%</mark></li>
-        <li><mark>0x03 PG_PLUS: IN-HOUSE IN 2 MONTHS</mark></li>
-        <li><mark>0x04 GREENSTITCH: SOLE DESIGNER</mark></li>
-        <li><mark>0x05 STRUCTURE FOUND. LOADING...</mark></li>
-      </ol></div>
       <div class="lbl l2" id="l2">
         <p><mark>Dense products hide simple systems.</mark></p>
         <p><mark>I look for the structure underneath,</mark></p>
@@ -652,10 +640,10 @@ function drawPX(){
     if (inside){
       if (h > asm*1.15 - .1 + n*.1){ c.clearRect(x,y,cell,cell); continue; }
       const er=(cx-(x0+pw*.55))/(pw*.45);
-      if (er>0 && h < er*er*(.55 + P.pix*.4)*(n*.9+.3)){ c.clearRect(x,y,cell,cell); if (h<.2) sq(x,y, h<.11 ? ink : OR, hash(i+5,j)<.3); }
+      if (er>.2 && h < er*er*(.42 + P.pix*.4)*(n*.9+.3)){ c.clearRect(x,y,cell,cell); if (h<.2) sq(x,y, h<.11 ? ink : OR, hash(i+5,j)<.3); }
     } else {
       const dx = cx<x0 ? x0-cx : (cx>x1 ? cx-x1 : 0), dy = cy<y0 ? y0-cy : (cy>y1 ? cy-y1 : 0);
-      const d = Math.hypot(dx*(cx>x1?.75:1.6), dy*1.6)/pw, reach=.22;
+      const d = Math.hypot(dx*(cx>x1?.9:1.8), dy*1.8)/pw, reach=.16;
       if (d < reach){ const p = Math.pow(1-d/reach,2.2)*(cx>x0+pw*.5 ? .8 : .3)*(n>.42?1:.25)*asm;
         if (h < p) sq(x,y, hash(i+7,j+3) < .62 ? ink : OR, hash(i+1,j+9)<.22); }
     }
@@ -778,7 +766,7 @@ function hud(t,L){
   lastT = t;
   const lightScene = SC[k][2] === '#111'; const fg = (dark() && lightScene) ? '#F2F2EE' : SC[k][2], bgc = (dark() && lightScene) ? '#111' : SC[k][3];
   root.style.setProperty('--hud', fg); root.style.setProperty('--hudbg', bgc); lastK = k;
-  chapA.forEach((a,i)=>a.classList.toggle('on', i===k));
+  chapA.forEach(a=>a.classList.toggle('on', (a.dataset.k||'').split(',').includes(String(k))));
   const sec = t/L*140, f = Math.floor((sec%1)*24), p2=n=>String(Math.floor(n)).padStart(2,'0');
   tc.innerHTML = SC[k][1]+'<br><span class="t">00:'+p2(sec/60)+':'+p2(sec%60)+':'+p2(f)+'</span>';
   root.classList.toggle('started', t > .12);
@@ -817,11 +805,10 @@ gsap.set('#xp', {autoAlpha:0, x:()=>vw(6)});
 
 /* --- Opening, played once on arrival (not scroll-bound) --- */
 const intro = gsap.timeline({delay:.15});
-gsap.set(['#n1','#n2'], {yPercent:105}); gsap.set(['#l1 li','#l2 p'], {autoAlpha:0}); gsap.set(['#role','#slate','#hint'], {autoAlpha:0, y:12});
+gsap.set(['#n1','#n2'], {yPercent:105}); gsap.set(['#l2 p'], {autoAlpha:0}); gsap.set(['#role','#slate','#hint'], {autoAlpha:0, y:12});
 intro.to(P, {asm:1, duration:1.9, ease:'power2.inOut', onUpdate:drawPX})
      .to('#n1', {yPercent:0, duration:1.1, ease:'expo.out'}, .35)
      .to('#n2', {yPercent:0, duration:1.1, ease:'expo.out'}, .5)
-     .to('#l1 li', {autoAlpha:1, duration:.01, stagger:.07}, .9)
      .to('#l2 p', {autoAlpha:1, duration:.01, stagger:.16}, 1.3)
      .to(['#role','#slate','#hint'], {autoAlpha:1, y:0, duration:.8, ease:'power3.out', stagger:.08}, 1.4);
 
@@ -830,7 +817,6 @@ const pushOrigin = ()=>{ const r=$('#obj').getBoundingClientRect(); return ((r.l
 tl.fromTo('#s1cam', {scale:1, transformOrigin:pushOrigin}, {scale:()=>mob()?7:9, ease:'power2.in', duration:1.15}, 0)
   .to('#n1', {x:()=>-vw(60), duration:.85, ease:'power1.in'}, 0)
   .to('#n2', {x:()=>vw(60), duration:.85, ease:'power1.in'}, 0)
-  .to('#l1', {x:()=>-vw(35), autoAlpha:0, duration:.6}, .05)
   .to('#l2', {x:()=>vw(35), autoAlpha:0, duration:.6}, .05)
   .to(['#role','#slate'], {y:-40, autoAlpha:0, duration:.35}, 0)
   .to('#hint', {autoAlpha:0, duration:.2}, .05)
