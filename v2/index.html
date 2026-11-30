@@ -86,7 +86,7 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 #s1{background:radial-gradient(120% 90% at 50% 40%, #FFFFFF 0%, #F2F2EE 55%, #E7E7E2 100%); z-index:4}
 .s1-cam{position:absolute; inset:0; transform-origin:50% 50%; will-change:transform}
 .name{position:absolute; left:0; right:0; top:50%; translate:0 -54%; margin:0; display:flex; justify-content:space-between; padding:0 var(--g); pointer-events:none;
-  font-weight:800; font-size:clamp(64px, 15.2vw, 260px); line-height:.8; letter-spacing:-.065em; color:var(--ink); z-index:3}
+  font-weight:800; font-size:clamp(64px, 15.2vw, 260px); line-height:.8; letter-spacing:-.065em; color:var(--ink); z-index:3; -webkit-text-stroke:.045em var(--paper); paint-order:stroke fill}
 .name span{display:block; will-change:transform}
 .name .ln{display:block; overflow:hidden; padding:.06em .02em}
 .obj{position:absolute; left:50%; top:47%; --ph:min(76svh, 132vw); width:calc(var(--ph) * .5 * 1.62); height:calc(var(--ph) * 1.1); translate:-50% -50%; z-index:2}
@@ -98,9 +98,9 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 .lbl ol li{counter-increment:n; white-space:nowrap}
 .lbl ol li::before{content:counter(n) ". "; display:inline-block; width:3ch; text-align:right; margin-right:.6ch; color:#555}
 .l1{left:calc(50% - var(--ph,76svh) * .52); top:21%}
-.l2{left:calc(50% + var(--ph,76svh) * .1); top:62%; max-width:32ch}
+.l2{left:auto; right:var(--g); top:auto; bottom:9svh; max-width:34ch}
 .l2 p + p{margin-top:.7em}
-.role{position:absolute; left:var(--g); bottom:6.5svh; z-index:3; max-width:34ch; font-size:clamp(13px,1.05vw,16px); line-height:1.4; font-weight:500}
+.role{position:absolute; left:var(--g); bottom:9svh; z-index:3; max-width:34ch; font-size:clamp(13px,1.05vw,16px); line-height:1.4; font-weight:500}
 .role small{display:block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:#555; margin-bottom:8px; font-weight:400}
 .slate{position:absolute; right:var(--g); bottom:6.5svh; z-index:3; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; text-align:right; line-height:1.6; color:#333}
 
@@ -401,7 +401,6 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
       </div>
     </div>
     <p class="role" id="role"><small>Product designer · Bengaluru</small>I design digital products for AI, complex systems and emerging tech, and build things that make sense.</p>
-    <div class="slate" id="slate" aria-hidden="true">Design portfolio · 2026<br>Dir. Jasnoor Saini<br>Bengaluru · 12.97°N 77.59°E</div>
    </div>
   </section>
 
@@ -643,7 +642,7 @@ function drawPX(){
       if (er>.2 && h < er*er*(.42 + P.pix*.4)*(n*.9+.3)){ c.clearRect(x,y,cell,cell); if (h<.2) sq(x,y, h<.11 ? ink : OR, hash(i+5,j)<.3); }
     } else {
       const dx = cx<x0 ? x0-cx : (cx>x1 ? cx-x1 : 0), dy = cy<y0 ? y0-cy : (cy>y1 ? cy-y1 : 0);
-      const d = Math.hypot(dx*(cx>x1?.9:1.8), dy*1.8)/pw, reach=.16;
+      const d = Math.hypot(dx*(cx>x1?.9:1.8), dy*1.8)/pw, reach=.12;
       if (d < reach){ const p = Math.pow(1-d/reach,2.2)*(cx>x0+pw*.5 ? .8 : .3)*(n>.42?1:.25)*asm;
         if (h < p) sq(x,y, hash(i+7,j+3) < .62 ? ink : OR, hash(i+1,j+9)<.22); }
     }
@@ -805,12 +804,12 @@ gsap.set('#xp', {autoAlpha:0, x:()=>vw(6)});
 
 /* --- Opening, played once on arrival (not scroll-bound) --- */
 const intro = gsap.timeline({delay:.15});
-gsap.set(['#n1','#n2'], {yPercent:105}); gsap.set(['#l2 p'], {autoAlpha:0}); gsap.set(['#role','#slate','#hint'], {autoAlpha:0, y:12});
+gsap.set(['#n1','#n2'], {yPercent:105}); gsap.set(['#l2 p'], {autoAlpha:0}); gsap.set(['#role','#hint'], {autoAlpha:0, y:12});
 intro.to(P, {asm:1, duration:1.9, ease:'power2.inOut', onUpdate:drawPX})
      .to('#n1', {yPercent:0, duration:1.1, ease:'expo.out'}, .35)
      .to('#n2', {yPercent:0, duration:1.1, ease:'expo.out'}, .5)
      .to('#l2 p', {autoAlpha:1, duration:.01, stagger:.16}, 1.3)
-     .to(['#role','#slate','#hint'], {autoAlpha:1, y:0, duration:.8, ease:'power3.out', stagger:.08}, 1.4);
+     .to(['#role','#hint'], {autoAlpha:1, y:0, duration:.8, ease:'power3.out', stagger:.08}, 1.4);
 
 /* --- 0 → 1.3  SCENE 02 ENTRY: push into the screen until its pixels become the lens --- */
 const pushOrigin = ()=>{ const r=$('#obj').getBoundingClientRect(); return ((r.left + r.width*.45)/innerWidth*100)+'% '+((r.top + r.height*.38)/innerHeight*100)+'%'; };
@@ -818,7 +817,7 @@ tl.fromTo('#s1cam', {scale:1, transformOrigin:pushOrigin}, {scale:()=>mob()?7:9,
   .to('#n1', {x:()=>-vw(60), duration:.85, ease:'power1.in'}, 0)
   .to('#n2', {x:()=>vw(60), duration:.85, ease:'power1.in'}, 0)
   .to('#l2', {x:()=>vw(35), autoAlpha:0, duration:.6}, .05)
-  .to(['#role','#slate'], {y:-40, autoAlpha:0, duration:.35}, 0)
+  .to(['#role'], {y:-40, autoAlpha:0, duration:.35}, 0)
   .to('#hint', {autoAlpha:0, duration:.2}, .05)
   .to(P, {pix:1, duration:.9, ease:'power1.in', onUpdate:drawPX}, .2)
   .to(P, {dots:1, fill:.92, duration:.45, ease:'power2.in', onUpdate:drawDots}, .72)
