@@ -34,9 +34,10 @@ button{font:inherit; color:inherit}
 .hud .brand i{display:inline-block; width:44px; height:12px; background:
   linear-gradient(90deg,currentColor 0 4px,transparent 4px 6px,currentColor 6px 8px,transparent 8px 12px,currentColor 12px 16px,transparent 16px 20px,currentColor 20px 22px,transparent 22px 26px,currentColor 26px 32px,transparent 32px 36px,currentColor 36px 38px,transparent 38px)}
 .hud .chap{top:calc(14px + env(safe-area-inset-top)); left:50%; translate:-50% 0; display:flex; align-items:center; gap:4px; list-style:none; margin:0; padding:0}
-.hud .chap a{white-space:nowrap; display:inline-flex; align-items:center; height:28px; padding:0 10px; text-decoration:none; opacity:.62; border-radius:2px; transition:opacity .3s, background .3s}
+.hud .chap{font-family:var(--sans); text-transform:none; letter-spacing:0; font-size:14px; font-weight:500}
+.hud .chap a{white-space:nowrap; display:inline-flex; align-items:center; height:28px; padding:0 11px; text-underline-offset:4px; text-decoration:none; opacity:.62; border-radius:2px; transition:opacity .3s, background .3s}
 .hud .chap a.on{opacity:1; background:var(--hud,#111); color:var(--hudbg,#F2F2EE)}
-.hud .chap a:hover{opacity:1}
+.hud .chap a:hover{opacity:1; text-decoration:underline}
 .hud .tr{top:calc(14px + env(safe-area-inset-top)); height:28px; right:calc(20px + env(safe-area-inset-right)); display:flex; align-items:center; gap:14px}
 .hud .v1{text-decoration:none}
 .hud .thm{display:flex; align-items:center; gap:7px; background:transparent; border:1px solid currentColor; border-radius:999px; height:28px; padding:0 11px 0 8px; font:inherit; color:inherit; letter-spacing:.06em; text-transform:uppercase; cursor:pointer}
@@ -67,10 +68,11 @@ button{font:inherit; color:inherit}
 /* ---------- the film: one sticky stage, scroll drives the camera ---------- */
 #film{position:relative; height:calc((var(--L) + 1) * 100svh)}
 .stage{position:sticky; top:0; height:100svh; overflow:hidden; isolation:isolate}
-.scene{position:absolute; inset:0; overflow:hidden; --gl:rgba(13,13,13,.055)}
+.scene{position:absolute; inset:0; overflow:hidden; --gl:rgba(13,13,13,.045)}
 /* one light 40px grid through every world, like V1 */
 .scene::before, .end::before{content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
-  background-image:linear-gradient(var(--gl) 1px, transparent 1px), linear-gradient(90deg, var(--gl) 1px, transparent 1px); background-size:28px 28px; background-position:-1px -1px}
+  background-image:linear-gradient(var(--gl) 1px, transparent 1px), linear-gradient(90deg, var(--gl) 1px, transparent 1px); background-size:28px 28px; background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 52%, rgba(0,0,0,.18) 0%, #000 100%); mask-image:radial-gradient(ellipse 62% 58% at 50% 52%, rgba(0,0,0,.18) 0%, #000 100%)}
 /* a single soft orange light drifting slowly across every world */
 .scene::after, .end::after{content:""; position:absolute; z-index:0; pointer-events:none; left:-30vmax; top:-20vmax; width:70vmax; height:70vmax; border-radius:50%;
   background:radial-gradient(circle, rgba(255,107,26,var(--glo,.13)) 0%, rgba(255,107,26,0) 62%); animation:glow 34s ease-in-out infinite alternate; will-change:transform}
@@ -119,6 +121,12 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 .wide{position:absolute; left:4vw; top:20svh; width:min(1000px,60vw); margin:0; z-index:4; background:#fff; border:1.5px solid #111; border-radius:6px; padding:3vw 2vw}
 .wide img{width:100%; height:auto}
 .side-note{right:4vw; top:15svh; max-width:34ch}
+.chapter{position:absolute; z-index:9; left:var(--g); top:50%; translate:0 -50%; max-width:min(980px,84vw); visibility:hidden}
+.chapter .k{display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#555; margin-bottom:18px}
+.chapter h2{margin:0 0 18px; font-weight:600; font-size:clamp(38px,6vw,96px); line-height:.95; letter-spacing:-.045em}
+.chapter p{margin:0; max-width:46ch; font-size:clamp(15px,1.25vw,19px); line-height:1.45; color:#333}
+html[data-theme="dark"] .chapter p{color:#cfcfca} html[data-theme="dark"] .chapter .k{color:#9a9a96}
+html.static .chapter{position:relative; visibility:visible; translate:none; top:auto; padding:12svh 0 4svh}
 .stems{position:absolute; inset:-10% -15%; pointer-events:none}
 .stem{position:absolute; top:-30%; width:clamp(130px,13vw,230px); display:flex; flex-direction:column; gap:22px; will-change:transform}
 .poster{margin:0; background:#FBFBF8; padding:7px 7px 0; border-radius:3px; box-shadow:0 30px 60px -28px rgba(30,45,30,.55)}
@@ -229,7 +237,7 @@ html[data-theme="dark"] .sup-wrap{border-color:#3a3a3a; background:#111}
 .xp li b{font-weight:500} .xp li span{color:#9a9a9a; font-family:var(--mono); font-size:11px; text-transform:uppercase; align-self:center}
 .xp li i{grid-column:1/-1; font-style:normal; color:#bdbdbd; font-size:13.5px; line-height:1.45}
 .xp .pr{margin-top:18px; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:#cfcfcf; line-height:1.8}
-.end{--gl:rgba(13,13,13,.055); position:absolute; inset:0; z-index:12; background:var(--paper); color:var(--ink); clip-path:polygon(var(--ex1,140%) 100%, 140% 100%, 140% 0, var(--ex2,160%) 0); display:flex; flex-direction:column; justify-content:center; padding:10svh 4vw 12svh}
+.end{--gl:rgba(13,13,13,.045); position:absolute; inset:0; z-index:12; background:var(--paper); color:var(--ink); clip-path:polygon(var(--ex1,140%) 100%, 140% 100%, 140% 0, var(--ex2,160%) 0); display:flex; flex-direction:column; justify-content:center; padding:10svh 4vw 12svh}
 .end .k{font-family:var(--mono); font-size:11px; text-transform:uppercase}
 .end h2{margin:.25em 0 .35em; font-weight:700; font-size:clamp(46px,8.6vw,150px); line-height:.86; letter-spacing:-.06em; max-width:12ch}
 .end h2 span{display:block}
@@ -282,7 +290,7 @@ html[data-theme="dark"] .end .cred{color:#8a8a86}
 
 /* ---------- mobile composition ---------- */
 @media (max-width:760px){
-  .hud .chap{display:flex; gap:0; font-size:9px; letter-spacing:.01em; left:auto; right:calc(58px + env(safe-area-inset-right)); translate:none} .hud .chap a{padding:0 5px; height:34px} .hud .chap .ar{display:none} .hud .v1{display:none} .hud .brand b{padding:0 8px}
+  .hud .chap{display:flex; gap:0; font-size:12px; letter-spacing:0; left:auto; right:calc(58px + env(safe-area-inset-right)); translate:none} .hud .chap a{padding:0 5px; height:36px} .hud .chap .ar{display:none} .hud .v1{display:none} .hud .brand b{padding:0 8px}
   .hud .brand i{display:none}
   .hud .brand .sub{display:none}
   .hud .tr{gap:8px; right:12px} .hud .thm span{display:none} .hud .thm{padding:6px}
@@ -314,6 +322,7 @@ html[data-theme="dark"] .end .cred{color:#8a8a86}
   .shot figcaption{display:none} .shot .fr{inset:-5px} .shot .fr::after{font-size:8.5px}
   .wide{left:4vw; width:92vw; top:13svh; padding:5vw 3vw}
   .side-note{left:4vw; right:4vw; top:auto; bottom:4svh; max-width:none}
+  .chapter h2{font-size:11vw} .chapter{max-width:none; right:var(--g)}
   .s3-h{right:4vw; bottom:auto; top:46svh; font-size:7.2vw}
   .mf-note{left:4vw; right:4vw; top:auto; bottom:4svh; max-width:none}
   .iso{left:50%; top:34%; width:80vw}
@@ -407,6 +416,7 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
   <!-- SCENE 02 · SYSTEM -->
   <section class="scene" id="s2" aria-label="Selected work, part one">
     <div class="s3-top" aria-hidden="true">02 · Consumer products · cases 01–02</div>
+    <header class="chapter" id="h2s"><span class="k">02 · Consumer products</span><h2>Apps students open on their own phones</h2><p>A NEET PG prep app and a keypad-first class app: two products where the screen in a student's hand decided the design.</p></header>
     <div class="beat" id="b-pg">
       <div class="shots" id="pgrow">
         <figure class="shot"><img src="../assets/pgr-x-v-player.webp" alt="PG Plus lecture player with practice questions under the video" loading="lazy" decoding="async"><figcaption>Practice under every lecture</figcaption></figure>
@@ -416,7 +426,7 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
       <div class="note side-note" id="pgn">
         <span class="k">Case 01 / 05 · Aakash + BYJU'S · 2023</span>
         <h3>A free tier that earns the upgrade, shipped in-house in 2 months</h3>
-        <p>Brought Aakash PG Plus in-house: a home with search and resume, practice under every lecture, and a free tier that shows what Premium is worth.</p>
+        <p>I led design as PG Plus moved in-house: one system for iOS, Android and web, a home with search and resume, practice under every lecture, and a free tier that shows what Premium is worth.</p>
         <ul class="pills"><li>In-house in 2 months</li><li>One system: iOS · Android · Web</li></ul>
         <a class="go" href="https://essential-simplicity-836146.framer.app/" target="_blank" rel="noopener">Open case study <b>↗</b></a>
       </div>
@@ -426,7 +436,7 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
       <div class="note side-note" id="jion">
         <span class="k">Case 02 / 05 · Team lead · 2021</span>
         <h3>Bringing the classroom to rural India during COVID with an affordable, keypad-first app</h3>
-        <p>Join a live class, catch up on lessons and ask a doubt on a 2.4-inch screen, using only the D-pad and three softkeys, in Hindi or English.</p>
+        <p>As team lead, I designed how students join a live class, catch up and ask a doubt on a 2.4-inch screen, using only the D-pad and three softkeys, in Hindi or English.</p>
         <ul class="pills"><li>Joining a class: 8 steps → 5</li><li>240 × 320, no touch</li></ul>
         <a class="go" href="https://essential-simplicity-836146.framer.app/jio-study" target="_blank" rel="noopener">Open case study <b>↗</b></a>
       </div>
@@ -436,6 +446,7 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
   <!-- SCENE 03 · SPECIMEN -->
   <section class="scene" id="s3" aria-label="Selected work, part two">
     <div class="s3-top" aria-hidden="true">03 · Research &amp; B2B systems · cases 03–05</div>
+    <header class="chapter" id="h3s"><span class="k">03 · Research &amp; B2B systems</span><h2>Finding where people stop, then designing the system behind it</h2><p>A usability study for a health app, and two platforms I designed as the sole designer at GreenStitch, for brands, factories and buyers.</p></header>
     <div class="beat" id="b-mf">
       <div class="mf-row" id="mfrow">
         <div class="spec" id="spA"><img class="xr" src="../assets/mf-home.webp" alt="" loading="lazy" decoding="async"><img class="col" src="../assets/mf-home.webp" alt="mfine home screen" loading="lazy" decoding="async"><span class="fr" data-l="Task: find a service"></span></div>
@@ -460,7 +471,7 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
       <div class="note dpp-note" id="dppn">
         <span class="k">Case 04 / 05 · GreenStitch · 2026</span>
         <h3>Enter supply-chain data once, publish it three ways: report, buyer PDF and QR page</h3>
-        <p>Exporters enter supply-chain data once, in any order. It becomes an internal report, a buyer-ready PDF and a public page behind the QR code.</p>
+        <p>As the sole designer, I built one entry flow: exporters add supply-chain data once, in any order, and it becomes an internal report, a buyer-ready PDF and a public page behind the QR code.</p>
         <ul class="pills"><li>1 record → report, PDF, QR page</li><li>6 sections, any order</li></ul>
         <a class="go" href="https://essential-simplicity-836146.framer.app/dpp" target="_blank" rel="noopener">Open case study <b>↗</b></a>
       </div>
@@ -473,7 +484,7 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
       <div class="note sup-note" id="supn">
         <span class="k">Case 05 / 05 · GreenStitch · 2025</span>
         <h3>From a score to a to-do list: suppliers see which fix earns them the most points</h3>
-        <p>Brands score suppliers across three tiers on their own criteria, backed by evidence. Each open gap shows the points it is worth.</p>
+        <p>As the sole designer, I turned scoring into a to-do list: brands rate suppliers across three tiers on their own criteria, and each open gap shows the points it is worth.</p>
         <ul class="pills"><li>Each gap shows its points</li><li>EN · PT · TR</li></ul>
         <a class="go" href="https://essential-simplicity-836146.framer.app/supplier-scorecard" target="_blank" rel="noopener">Open case study <b>↗</b></a>
       </div>
@@ -527,6 +538,8 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (function(){
+const L0 = 15, G1 = [1.25,.5], G2 = [4.66,.7];
+const R = t => t + (t>=G1[0]?G1[1]:0) + (t>=G2[0]?G2[1]:0);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasG = !!(window.gsap && window.ScrollTrigger);
 const root = document.documentElement;
@@ -742,7 +755,7 @@ const SND = (function(){
 const thmBtn = $('#thm');
 function thmUI(){ const d=dark(); thmBtn.setAttribute('aria-pressed', d); thmBtn.setAttribute('aria-label', d?'Switch to light theme':'Switch to dark theme'); $('#thmt').textContent = d?'Light':'Dark'; document.querySelector('meta[name=theme-color]').content = d?'#0B0B0C':'#F2F2EE'; }
 thmBtn.addEventListener('click', ()=>{ if (dark()) delete root.dataset.theme; else root.dataset.theme='dark'; try{ localStorage.setItem('jv2-theme', dark()?'dark':'light'); }catch(e){}
-  thmUI(); drawPX(); drawDots(); if (typeof hud==='function' && window.__tl) hud(window.__tl.time(), 15); });
+  thmUI(); drawPX(); drawDots(); if (typeof hud==='function' && window.__tl) hud(window.__tl.time(), L); });
 thmUI();
 const sndBtn = $('#snd');
 function sndUI(){ const v=SND.on; sndBtn.setAttribute('aria-pressed', v); sndBtn.setAttribute('aria-label', v?'Turn sound off':'Turn sound on'); $('#sndt').textContent = v?'Sound on':'Sound off'; }
@@ -753,14 +766,15 @@ document.addEventListener('click', e=>{ if(!SND.live) return; if (e.target.close
 
 /* ---------- HUD helpers ---------- */
 const chapA=[...document.querySelectorAll('.chap a')], tc=$('#tc'), bar=$('#bar');
-const SC=[[0,'01 Intro','#111','#F2F2EE'],[1.2,'02 Consumer','#111','#F2F2EE'],[4.6,'03 Systems','#111','#F2F2EE'],[9.9,'04 Lab','#fff','#111'],[14.3,'05 Contact','#111','#F2F2EE']];
+const SC0=[[0,'01 Intro','#111','#F2F2EE'],[1.2,'02 Consumer','#111','#F2F2EE'],[4.6,'03 Systems','#111','#F2F2EE'],[9.9,'04 Lab','#fff','#111'],[14.3,'05 Contact','#111','#F2F2EE']];
 let lastT = 0, lastK = 0, lastL = 15;
-const CUES = [[1.0,'lens'],[4.3,'slash'],[9.65,'iris'],[14.25,'end']];
+const CUES = [[1.0,'lens'],[4.3,'slash'],[9.65,'iris'],[14.25,'end']].map(([c,n])=>[R(c),n]);
+const SC = SC0.map(x=>[R(x[0]),x[1],x[2],x[3]]);
 function hud(t,L){
   let k=0; SC.forEach((s,i)=>{ if (t>=s[0]) k=i; });
   if (SND.live){ SND.world(k);
     CUES.forEach(([c,n])=>{ if ((lastT<c && t>=c) || (lastT>c && t<=c)) SND.cue[n](); });
-    for (let i=0;i<5;i++){ const c=10.85+i*.42+.05; if ((lastT<c && t>=c) || (lastT>c && t<=c)) SND.cue.tick(); }
+    for (let i=0;i<5;i++){ const c=R(10.85+i*.42+.05); if ((lastT<c && t>=c) || (lastT>c && t<=c)) SND.cue.tick(); }
     SND.push(Math.min(1, Math.abs(t-lastT)*6)); }
   lastT = t;
   const lightScene = SC[k][2] === '#111'; const fg = (dark() && lightScene) ? '#F2F2EE' : SC[k][2], bgc = (dark() && lightScene) ? '#111' : SC[k][3];
@@ -779,7 +793,8 @@ if (root.classList.contains('static')){ sizePX(); addEventListener('resize', siz
    ========================================================================= */
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
-const L = 15; root.style.setProperty('--L', L);
+/* two held beats are inserted after the build: 0.5 before case 01 and 0.7 after the slash, before case 03 */
+const L = L0 + G1[1] + G2[1]; root.style.setProperty('--L', L);
 const tl = gsap.timeline({paused:true, defaults:{ease:'none'}});
 const vw = v=>innerWidth*v/100, vh = v=>innerHeight*v/100;
 
@@ -910,16 +925,23 @@ tl.to('#ncam', {x:()=>mob()? vw(4) : vw(3), y:()=>mob()? vh(14) : vh(18), scale:
 /* --- END CARD: the opening's slash returns and closes the film on paper --- */
   .fromTo('#contact', {'--ex1':'140%','--ex2':'160%'}, {'--ex1':'-40%','--ex2':'-20%', duration:.5, ease:'power2.inOut'}, 14.25)
   .fromTo('#contact h2 span', {yPercent:40, autoAlpha:0}, {yPercent:0, autoAlpha:1, duration:.3, stagger:.08, ease:'power3.out'}, 14.5)
-  .set({}, {}, L);
+  .set({}, {}, L0);
 
 window.__tl = tl;
 if (ScrollTrigger.isTouch === 1) ScrollTrigger.normalizeScroll({allowNestedScroll:true});
+tl.shiftChildren(G1[1], false, G1[0]);
+tl.shiftChildren(G2[1], false, R(G2[0]) - G2[1]);
+// chapter title cards, placed in the new held beats
+tl.fromTo('#h2s', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.25, ease:'power3.out'}, 1.25)
+  .to('#h2s', {autoAlpha:0, y:-40, duration:.22, ease:'power2.in'}, 1.62)
+  .fromTo('#h3s', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.25, ease:'power3.out'}, 5.35)
+  .to('#h3s', {autoAlpha:0, y:-40, duration:.22, ease:'power2.in'}, 5.72);
 const st = ScrollTrigger.create({ trigger:'#film', start:'top top', end:'bottom bottom', scrub: matchMedia('(pointer:fine)').matches ? 1 : .9, animation:tl, invalidateOnRefresh:true,
   onUpdate: self => hud(tl.time(), L) });
 
 /* chapter jumps glide to the exact moment on the timeline */
 function toTime(t){ const y = st.start + (st.end - st.start) * (t / L); window.lenis ? lenis.scrollTo(y, {duration:1.6}) : scrollTo({top:y, behavior:'smooth'}); }
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); toTime(+a.dataset.go); }));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); toTime(R(+a.dataset.go)); }));
 
 addEventListener('resize', ()=>{ sizePX(); sizeDots(); });
 sizeDots(); sizePX(); hud(0, L);
