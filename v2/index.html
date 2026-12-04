@@ -27,7 +27,7 @@ button{font:inherit; color:inherit}
 :focus-visible{outline:2px solid var(--neon); outline-offset:3px}
 
 /* ---------- HUD: the camera's viewfinder, always on top ---------- */
-.hud{position:fixed; inset:0; z-index:50; pointer-events:none; font-family:var(--mono); font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--hud,#111); transition:color .5s}
+.hud{position:fixed; inset:0; z-index:50; pointer-events:none; font-family:var(--mono); font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--hud,#111); transition:color .5s}
 .hud > *{position:absolute; pointer-events:auto}
 .hud .brand{top:calc(14px + env(safe-area-inset-top)); height:28px; left:calc(20px + env(safe-area-inset-left)); display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:500}
 .hud .brand b{display:inline-flex; align-items:center; height:28px; background:var(--hud,#111); color:var(--hudbg,#F2F2EE); padding:0 10px; font-weight:500; border-radius:2px; transition:background .5s,color .5s}
@@ -103,6 +103,8 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 .l2{left:auto; right:var(--g); top:auto; bottom:9svh; max-width:34ch}
 .l2 p + p{margin-top:.7em}
 .role{position:absolute; left:var(--g); bottom:9svh; z-index:3; max-width:34ch; font-size:clamp(13px,1.05vw,16px); line-height:1.4; font-weight:500}
+.role .proof{display:block; margin-top:12px; font-size:13px; font-weight:500; color:#555}
+html[data-theme="dark"] .role .proof{color:#a9a9a4}
 .role small{display:block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:#555; margin-bottom:8px; font-weight:400}
 .slate{position:absolute; right:var(--g); bottom:6.5svh; z-index:3; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; text-align:right; line-height:1.6; color:#333}
 
@@ -113,7 +115,10 @@ html[data-theme="dark"] .scene, html[data-theme="dark"] .end{--gl:rgba(255,255,2
 .shot > img, .shot .scr{flex:1; min-height:0; width:100%; border-radius:16px; border:1.5px solid #111; background:#fff; overflow:hidden}
 .shot > img{object-fit:cover; object-position:top}
 .shot .scr img{width:100%; height:auto; will-change:transform}
-.shot figcaption{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:#555; padding-top:9px}
+.proto{position:relative}
+.proto .st{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; visibility:hidden; background:#fff}
+.proto .tap{position:absolute; left:50%; top:40%; width:26px; height:26px; margin:-13px; border-radius:50%; background:rgba(255,107,26,.35); box-shadow:0 0 0 2px #FF6B1A; opacity:0; pointer-events:none; z-index:2}
+.shot figcaption{font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:#555; padding-top:9px}
 .shot.hero{height:108%; margin-top:-4%}
 .shot .fr, .wide .fr{position:absolute; inset:-7px -7px 26px -7px; border:3px solid var(--neon); pointer-events:none}
 .wide .fr{inset:auto; left:35.5%; top:6%; width:29%; height:88%}
@@ -143,11 +148,11 @@ html.static .chapter{position:relative; visibility:visible; translate:none; top:
 .s2-meta.a{left:3vw; top:10svh}
 .s2-meta.b{right:3vw; top:10svh; text-align:right}
 .case{position:absolute; z-index:7; right:3vw; top:50%; translate:0 -50%; width:min(440px, 36vw); padding:26px 26px 22px; background:rgba(244,246,241,.9); border-radius:4px; color:var(--ink)}
-.case .k{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:#444; display:flex; justify-content:space-between; gap:12px; margin-bottom:14px}
+.case .k{font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:#444; display:flex; justify-content:space-between; gap:12px; margin-bottom:14px}
 .case h3{margin:0 0 12px; font-size:clamp(20px,1.7vw,27px); line-height:1.12; letter-spacing:-.025em; font-weight:600}
 .case p{margin:0 0 16px; font-size:14.5px; line-height:1.5; color:#333}
 .pills{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px; padding:0; list-style:none}
-.pills li{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; padding:6px 8px; background:#111; color:var(--lime); border-radius:2px; letter-spacing:.02em}
+.pills li{font-family:var(--mono); font-size:12px; text-transform:uppercase; padding:6px 8px; background:#111; color:var(--lime); border-radius:2px; letter-spacing:.02em}
 .go{display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11.5px; text-transform:uppercase; text-decoration:none; padding:11px 14px; background:var(--ink); color:#fff; border-radius:2px; letter-spacing:.04em}
 .go:hover{background:#2a2a2a}
 .go b{display:inline-block; transition:transform .25s}
@@ -165,8 +170,8 @@ html.static .chapter{position:relative; visibility:visible; translate:none; top:
 .s3-h{position:absolute; z-index:8; right:var(--g); bottom:7svh; margin:0; text-align:right; font-family:var(--tech); font-weight:700; text-transform:uppercase; font-size:clamp(30px,4.6vw,78px); line-height:.98; letter-spacing:-.005em}
 .s3-h .ln{display:block; overflow:hidden}
 .s3-h .ln > span{display:inline-block}
-.note{position:absolute; z-index:8; font-family:var(--mono); font-size:11.5px; line-height:1.5; max-width:31ch; color:#222}
-.note .k{display:block; text-transform:uppercase; font-size:10.5px; letter-spacing:.05em; color:#666; margin-bottom:8px}
+.note{position:absolute; z-index:8; font-family:var(--mono); font-size:clamp(12px,.72vw,15px); line-height:1.5; max-width:31ch; color:#222}
+.note .k{display:block; text-transform:uppercase; font-size:12px; letter-spacing:.05em; color:#666; margin-bottom:8px}
 .note h3{font-family:var(--sans); font-size:clamp(17px,1.35vw,22px); line-height:1.15; letter-spacing:-.02em; font-weight:600; margin:0 0 10px}
 .note p{margin:0 0 12px}
 .note .pills li{background:transparent; color:#111; border:1px solid #111}
@@ -223,14 +228,14 @@ html[data-theme="dark"] .sup-wrap{border-color:#3a3a3a; background:#111}
 .n3{left:72%; top:44%} .n3 .tile{width:19vw; aspect-ratio:520/692}
 .n4{left:88%; top:54%} .n4 .tile{width:32vw; aspect-ratio:508/336}
 .cap{position:absolute; z-index:8; right:var(--g); bottom:8svh; width:min(360px,30vw); font-size:15px; line-height:1.5}
-.cap .k{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:#aaa; display:block; margin-bottom:10px}
+.cap .k{font-family:var(--mono); font-size:12px; text-transform:uppercase; color:#aaa; display:block; margin-bottom:10px}
 .cap h3{font-weight:300; font-size:clamp(28px,2.6vw,42px); margin:0 0 10px; letter-spacing:-.03em; line-height:1}
 .cap p{margin:0 0 16px; color:#d6d6d6}
 .cap button{font-family:var(--mono); font-size:11px; text-transform:uppercase; background:#fff; color:#000; border:0; padding:10px 14px; border-radius:2px; cursor:pointer}
 .capset{position:absolute; inset:0; pointer-events:none}
 .capset .cap{pointer-events:auto}
 .xp{position:absolute; z-index:8; right:4vw; top:50%; translate:0 -50%; width:min(520px, 42vw); font-size:14px}
-.xp .k{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:#aaa; display:block; margin-bottom:16px}
+.xp .k{font-family:var(--mono); font-size:12px; text-transform:uppercase; color:#aaa; display:block; margin-bottom:16px}
 .xp h3{font-weight:200; font-size:clamp(30px,3vw,48px); line-height:1; margin:0 0 22px; letter-spacing:-.03em}
 .xp ol{list-style:none; margin:0; padding:0; border-top:1px solid #333}
 .xp li{display:grid; grid-template-columns:1fr auto; gap:4px 16px; padding:13px 0; border-bottom:1px solid #333}
@@ -246,7 +251,7 @@ html[data-theme="dark"] .sup-wrap{border-color:#3a3a3a; background:#111}
 .end .mail{font-size:clamp(18px,2vw,28px); font-weight:500; letter-spacing:-.02em; text-decoration:none; border-bottom:2px solid var(--ink); margin-right:10px}
 .end .btn{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; padding:11px 14px; border:1.5px solid var(--ink); background:transparent; border-radius:2px; text-decoration:none; cursor:pointer; letter-spacing:.03em}
 .end .btn.solid{background:var(--ink); color:#fff}
-.end .cred{position:absolute; left:4vw; right:4vw; bottom:5svh; display:flex; justify-content:space-between; gap:20px; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:#555}
+.end .cred{position:absolute; left:4vw; right:4vw; bottom:5svh; display:flex; justify-content:space-between; gap:20px; font-family:var(--mono); font-size:12px; text-transform:uppercase; color:#555}
 .end .px{position:absolute; right:4vw; top:12svh; width:min(260px,24vw); image-rendering:pixelated}
 
 /* lightbox */
@@ -261,7 +266,7 @@ html[data-theme="dark"] .sup-wrap{border-color:#3a3a3a; background:#111}
 html[data-theme="dark"]{--paper:#0B0B0C}
 html[data-theme="dark"] body{background:#0B0B0C; color:#EDEDE8}
 html[data-theme="dark"] #s1{background:radial-gradient(120% 90% at 50% 40%, #1A1A1C 0%, #0E0E10 60%, #070708 100%)}
-html[data-theme="dark"] .name{color:#F2F2EE}
+html[data-theme="dark"] .name{color:#F2F2EE; -webkit-text-stroke:.016em var(--paper)}
 html[data-theme="dark"] .role{color:#EDEDE8} html[data-theme="dark"] .role small, html[data-theme="dark"] .lbl ol li::before{color:#8a8a86}
 html[data-theme="dark"] .slate{color:#9a9a96}
 html[data-theme="dark"] #s2{background:linear-gradient(180deg,#1C221C 0%,#131813 100%)}
@@ -289,13 +294,17 @@ html[data-theme="dark"] .end .btn.solid{background:#F2F2EE; color:#0D0D0D}
 html[data-theme="dark"] .end .cred{color:#8a8a86}
 
 /* ---------- mobile composition ---------- */
-@media (max-width:760px){
-  .hud .chap{display:flex; gap:0; font-size:12px; letter-spacing:0; left:auto; right:calc(58px + env(safe-area-inset-right)); translate:none} .hud .chap a{padding:0 5px; height:36px} .hud .chap .ar{display:none} .hud .v1{display:none} .hud .brand b{padding:0 8px}
+@media (max-width:1340px){ .hud .brand .sub{display:none} }
+@media (max-width:1180px){ .hud .v1{display:none} }
+@media (min-width:901px) and (max-width:1300px){ .shots{height:min(66svh,30vw)} .mf-row{height:min(56svh,30vw)} .wide{width:min(1000px,50vw)} }
+html[data-atend] .hud .tc{opacity:0}
+@media (max-width:900px){
+  .hud .chap{display:flex; gap:0; font-size:12px; letter-spacing:0; left:auto; right:calc(58px + env(safe-area-inset-right)); translate:none} .hud .chap a{padding:0 5px; height:44px} .hud .chap .ar{display:none} .hud .v1{display:none} .hud .brand b{padding:0 8px}
   .hud .brand i{display:none}
   .hud .brand .sub{display:none}
   .hud .tr{gap:8px; right:12px} .hud .thm span{display:none} .hud .thm{padding:6px}
   .hud .tc{display:none; left:14px; right:auto; text-align:left; bottom:calc(16px + env(safe-area-inset-bottom))}
-  html.started .hud .tc{display:block}
+  html[data-started] .hud .tc{display:block}
   .hud .tc br, .hud .tc .t{display:none} .hud .snd{left:auto; right:14px; translate:none; padding:6px 10px}
   .hud .v1{font-size:10px}
   .name{flex-direction:column; justify-content:space-between; align-items:flex-start; top:9svh; bottom:auto; height:72svh; translate:none; font-size:23vw; padding:0 4vw}
@@ -303,7 +312,7 @@ html[data-theme="dark"] .end .cred{color:#8a8a86}
   .obj{--ph:min(44svh, 100vw); top:46%}
   .l1{display:block; left:4vw; top:25svh; font-size:7.6px; max-width:none}
   .l1 ol li::before{width:2ch; margin-right:.4ch}
-  .l2{display:block; left:auto; right:4vw; top:57svh; font-size:7.6px; max-width:21ch}
+  .l2{display:block; left:auto; right:4vw; top:51svh; bottom:auto; font-size:8.5px; max-width:21ch}
   .l2 p + p{margin-top:.45em}
   .role{left:4vw; bottom:5svh; max-width:22ch; font-size:12.5px}
   .slate{display:none}
@@ -315,20 +324,20 @@ html[data-theme="dark"] .end .cred{color:#8a8a86}
   .pod{left:50%; top:40%}
   .phone{width:38vw; border-radius:26px; padding:6px} .phone .scr{border-radius:21px}
   .pod.jio img{width:86vw}
-  .mf-row{left:4vw; top:11svh; height:32svh; gap:3vw}
+  .mf-row{left:4vw; right:4vw; top:11svh; height:min(32svh,52vw); gap:3vw; justify-content:center}
   .shots{left:0; right:0; top:13svh; height:42svh; gap:0; justify-content:center; align-items:center}
   .shot{height:80%; opacity:.55} .shot:first-child{margin-right:-10vw} .shot:last-child{margin-left:-10vw}
   .shot.hero{height:100%; margin-top:0; opacity:1; z-index:2; filter:drop-shadow(0 20px 30px rgba(0,0,0,.18))}
   .shot figcaption{display:none} .shot .fr{inset:-5px} .shot .fr::after{font-size:8.5px}
   .wide{left:4vw; width:92vw; top:13svh; padding:5vw 3vw}
-  .side-note{left:4vw; right:4vw; top:auto; bottom:4svh; max-width:none}
+  .side-note{left:4vw; right:4vw; top:auto; bottom:calc(70px + env(safe-area-inset-bottom)); max-width:none}
   .chapter h2{font-size:11vw} .chapter{max-width:none; right:var(--g)}
-  .s3-h{right:4vw; bottom:auto; top:46svh; font-size:7.2vw}
-  .mf-note{left:4vw; right:4vw; top:auto; bottom:4svh; max-width:none}
+  .s3-h{left:4vw; right:4vw; bottom:auto; top:min(46svh, calc(11svh + 52vw + 24px)); font-size:6vw}
+  .mf-note{left:4vw; right:4vw; top:auto; bottom:calc(70px + env(safe-area-inset-bottom)); max-width:none}
   .iso{left:50%; top:34%; width:80vw}
-  .dpp-note{left:4vw; right:4vw; top:auto; bottom:4svh; max-width:none}
+  .dpp-note{left:4vw; right:4vw; top:auto; bottom:calc(70px + env(safe-area-inset-bottom)); max-width:none}
   .sup-wrap{left:4vw; top:10svh; width:92vw; max-height:52svh}
-  .sup-note{left:4vw; right:4vw; bottom:4svh; max-width:none}
+  .sup-note{left:4vw; right:4vw; bottom:calc(70px + env(safe-area-inset-bottom)); max-width:none}
   .note{font-size:12px} .note p{line-height:1.55} .pills li{font-size:10.5px; padding:7px 9px}
   .hud .snd, .hud .thm{min-height:38px} .hud .snd{padding:9px 13px} .hud .thm{padding:9px 11px}
   .hexes{display:none}
@@ -336,9 +345,9 @@ html[data-theme="dark"] .end .cred{color:#8a8a86}
   .ncam{width:520vw}
   .n0 .tile{width:78vw} .n1 .tile{width:72vw} .n2 .tile{width:64vw} .n3 .tile{width:46vw} .n4 .tile{width:72vw}
   .n0,.n1,.n2,.n3,.n4{top:40%}
-  .cap{left:4vw; right:4vw; width:auto; bottom:4svh}
+  .cap{left:4vw; right:4vw; width:auto; bottom:calc(70px + env(safe-area-inset-bottom))}
   .cap h3{font-size:30px}
-  .xp{left:4vw; right:4vw; width:auto; top:auto; bottom:4svh; translate:none; font-size:13px}
+  .xp{left:4vw; right:4vw; width:auto; top:auto; bottom:calc(70px + env(safe-area-inset-bottom)); translate:none; font-size:13px}
   .xp li i{display:none}
   /* end card, phone: one centred, left-aligned column, a calm resolve */
   .end{justify-content:center; padding:11svh 6vw calc(15svh + env(safe-area-inset-bottom))}
@@ -375,8 +384,8 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
 <script>try{ if(localStorage.getItem('jv2-theme')==='dark') document.documentElement.dataset.theme='dark'; }catch(e){}</script>
 <a class="sr" href="#contact">Skip to contact</a>
 
-<div class="hud" id="hud" aria-label="Viewfinder">
-  <a class="brand" href="#top" data-go="0"><b>jasnoor</b><i aria-hidden="true"></i><span class="sub">Product designer · AI &amp; complex systems</span></a>
+<div class="hud" id="hud" aria-label="Site header">
+  <a class="brand" href="#top" data-go="0"><b>jasnoor</b><i aria-hidden="true"></i><span class="sub">Product designer · research to shipped product</span></a>
   <ol class="chap" aria-label="Sections">
     <li><a href="#s2" data-go="1.75" data-k="1,2">Projects</a></li>
     <li><a href="#s4" data-go="10.3" data-k="3">Play</a></li>
@@ -397,7 +406,7 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
   <canvas id="dots" aria-hidden="true"></canvas>
 
   <!-- SCENE 01 · SIGNAL -->
-  <section class="scene" id="s1" aria-label="Opening">
+  <section class="scene" id="s1" aria-label="Introduction">
    <div class="beat">
     <div class="s1-cam" id="s1cam">
       <h1 class="name" aria-label="Jasnoor Saini"><span class="ln"><span id="n1">Jasnoor</span></span><span class="ln"><span id="n2">Saini</span></span></h1>
@@ -406,35 +415,34 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
         <p><mark>Dense products hide simple systems.</mark></p>
         <p><mark>I look for the structure underneath,</mark></p>
         <p><mark>then design the shortest path through it,</mark></p>
-        <p><mark>and stay with it until it ships.</mark></p>
+        <p><mark>and test it with the people who use it.</mark></p>
       </div>
     </div>
-    <p class="role" id="role"><small>Product designer · Bengaluru</small>I design digital products for AI, complex systems and emerging tech, and build things that make sense.</p>
+    <p class="role" id="role"><small>Product designer · Bengaluru</small>I design digital products that make complex things simple, from first research to the shipped screen.<span class="proof">+48% course purchases and +45% engagement at Aakash + BYJU’S</span></p>
    </div>
   </section>
 
   <!-- SCENE 02 · SYSTEM -->
-  <section class="scene" id="s2" aria-label="Selected work, part one">
-    <div class="s3-top" aria-hidden="true">02 · Consumer products · cases 01–02</div>
-    <header class="chapter" id="h2s"><span class="k">02 · Consumer products</span><h2>Apps students open on their own phones</h2><p>A NEET PG prep app and a keypad-first class app: two products where the screen in a student's hand decided the design.</p></header>
+  <section class="scene" id="s2" aria-label="Case studies 01 to 02: mobile product design">
+    <header class="chapter" id="h2s"><span class="k">02 · Mobile product design</span><h2>Designing for the phone people already have</h2><p>A NEET PG prep app and a keypad-first class app, each shaped by the device, the network and the few minutes students actually had.</p></header>
     <div class="beat" id="b-pg">
       <div class="shots" id="pgrow">
-        <figure class="shot"><img src="../assets/pgr-x-v-player.webp" alt="PG Plus lecture player with practice questions under the video" loading="lazy" decoding="async"><figcaption>Practice under every lecture</figcaption></figure>
-        <figure class="shot hero"><div class="scr"><img id="pgscroll" src="../assets/pgr-x-h-free.webp" alt="PG Plus free home: search, subjects, free content, then one row of plans" loading="lazy" decoding="async"></div><span class="fr" data-l="Free content before plans"></span><figcaption>Free home, scrolling</figcaption></figure>
+        <figure class="shot"><img src="../assets/pgr-x-ob-welcome.webp" alt="PG Plus welcome screen" loading="lazy" decoding="async"><figcaption>Onboarding</figcaption></figure>
+        <figure class="shot hero"><div class="scr proto"><img id="pgscroll" src="../assets/pgr-x-h-free.webp" alt="PG Plus free home: search, subjects, free content, then one row of plans" loading="lazy" decoding="async"><img class="st" src="../assets/pgr-x-v-subjects.webp" alt="Subjects list" loading="lazy" decoding="async"><img class="st" src="../assets/pgr-x-v-chapters.webp" alt="Chapters in a subject" loading="lazy" decoding="async"><img class="st" src="../assets/pgr-x-v-player.webp" alt="Lecture player with practice under the video" loading="lazy" decoding="async"><i class="tap" aria-hidden="true"></i></div><span class="fr" data-l="Free content before plans"></span><figcaption id="pgcap">Home → lecture in 3 taps</figcaption></figure>
         <figure class="shot"><img src="../assets/pgr-x-q-chapter.webp" alt="PG Plus QBank, chapter by chapter" loading="lazy" decoding="async"><figcaption>QBank, chapter by chapter</figcaption></figure>
       </div>
       <div class="note side-note" id="pgn">
-        <span class="k">Case 01 / 05 · Aakash + BYJU'S · 2023</span>
+        <span class="k">Case 01 / 05 · Aakash + BYJU’S · 2023</span>
         <h3>A free tier that earns the upgrade, shipped in-house in 2 months</h3>
-        <p>I led design as PG Plus moved in-house: one system for iOS, Android and web, a home with search and resume, practice under every lecture, and a free tier that shows what Premium is worth.</p>
-        <ul class="pills"><li>In-house in 2 months</li><li>One system: iOS · Android · Web</li></ul>
+        <p>I led design across iOS, Android and web: a home with search and resume, practice under every lecture, and a free tier that shows what Premium is worth.</p>
+        <ul class="pills"><li>One system, 3 platforms</li><li>41 screens</li></ul>
         <a class="go" href="https://essential-simplicity-836146.framer.app/" target="_blank" rel="noopener">Open case study <b>↗</b></a>
       </div>
     </div>
     <div class="beat" id="b-jio">
       <figure class="wide" id="jiow"><img src="../assets/jio-study.webp" alt="Jio Study on three JioPhones: Hindi login, Home with the class link, and Ask a question" loading="lazy" decoding="async"><span class="fr" data-l="Class link waits on Home: 8 → 5 steps"></span></figure>
       <div class="note side-note" id="jion">
-        <span class="k">Case 02 / 05 · Team lead · 2021</span>
+        <span class="k">Case 02 / 05 · Jio Study · 2021</span>
         <h3>Bringing the classroom to rural India during COVID with an affordable, keypad-first app</h3>
         <p>As team lead, I designed how students join a live class, catch up and ask a doubt on a 2.4-inch screen, using only the D-pad and three softkeys, in Hindi or English.</p>
         <ul class="pills"><li>Joining a class: 8 steps → 5</li><li>240 × 320, no touch</li></ul>
@@ -444,9 +452,8 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
   </section>
 
   <!-- SCENE 03 · SPECIMEN -->
-  <section class="scene" id="s3" aria-label="Selected work, part two">
-    <div class="s3-top" aria-hidden="true">03 · Research &amp; B2B systems · cases 03–05</div>
-    <header class="chapter" id="h3s"><span class="k">03 · Research &amp; B2B systems</span><h2>Finding where people stop, then designing the system behind it</h2><p>A usability study for a health app, and two platforms I designed as the sole designer at GreenStitch, for brands, factories and buyers.</p></header>
+  <section class="scene" id="s3" aria-label="Case studies 03 to 05: research and systems design">
+    <header class="chapter" id="h3s"><span class="k">03 · Research and systems design</span><h2>Finding where people stop, then designing the system behind it</h2><p>A usability study for a health app, and two platforms I designed as the sole designer at GreenStitch, for brands, factories and buyers.</p></header>
     <div class="beat" id="b-mf">
       <div class="mf-row" id="mfrow">
         <div class="spec" id="spA"><img class="xr" src="../assets/mf-home.webp" alt="" loading="lazy" decoding="async"><img class="col" src="../assets/mf-home.webp" alt="mfine home screen" loading="lazy" decoding="async"><span class="fr" data-l="Task: find a service"></span></div>
@@ -456,9 +463,9 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
       <h2 class="s3-h" id="mfh" aria-label="Where patients stopped. What we changed."><span class="ln"><span>Where patients stopped.</span></span><span class="ln"><span>What we changed.</span></span></h2>
       <div class="note mf-note" id="mfn">
         <span class="k">Case 03 / 05 · mfine · Usability study · 2021</span>
-        <h3>Why half of patients couldn’t finish a self-check, and the fixes it led to</h3>
+        <h3>Why half the patients couldn’t finish a self-check, and the fixes it led to</h3>
         <p>I moderated sessions across consultations, self-checks and medicine ordering, then traced each drop-off to a specific design fix.</p>
-        <ul class="pills"><li>Self-check: 50% completion</li><li>Average task: 85%</li></ul>
+        <ul class="pills"><li>Self-check: 50% completion</li><li>Average task completion: 85%</li></ul>
         <a class="go" href="https://essential-simplicity-836146.framer.app/mfine" target="_blank" rel="noopener">Open case study <b>↗</b></a>
       </div>
     </div>
@@ -494,7 +501,6 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
 
   <!-- SCENE 04 · NIGHT -->
   <section class="scene" id="s4" aria-label="Side projects, experience and contact">
-    <div class="hexes" aria-hidden="true"><span>#0C111D</span><span>#141914</span><span>#F4F4F4</span><span>#FF6B1A</span><span>#33D65A</span><span>#FFFFFF</span></div>
     <div class="beat" id="b-ow">
       <h2 class="s4-title" id="s4t">The<br>&nbsp;&nbsp;Lab<em>(side projects in AI, motion<br>and interaction; tap any to play)</em></h2>
       <div class="ncam" id="ncam">
@@ -504,20 +510,19 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
     <div class="beat" id="b-xp">
       <div class="xp" id="xp">
         <span class="k">Experience</span>
-        <h3>3+ years, one way of working</h3>
+        <h3>3+ years across edtech, health and sustainability</h3>
         <ol>
           <li><b>Product Designer I (sole designer) · GreenStitch</b><span>Mar 2025 – Apr 2026</span><i>Sole designer: Digital Product Passport, supplier scorecards, ESG analytics and AI-assisted BRSR/GHG reporting.</i></li>
           <li><b>Product Designer · QBS Learning</b><span>Aug 2023 – Feb 2025</span><i>Redesigned a high-scale content management system; unified UI patterns; mentored design interns.</i></li>
-          <li><b>UI/UX Designer · Aakash + BYJU'S</b><span>Jul 2022 – Aug 2023</span><i>Purchase ratio +48%, engagement +45%, and PG Plus brought in-house.</i></li>
+          <li><b>UI/UX Designer · Aakash + BYJU’S</b><span>Jul 2022 – Aug 2023</span><i>Purchase ratio +48%, engagement +45%, and PG Plus brought in-house.</i></li>
           <li><b>B.Des, UX Design · Chitkara School of Design</b><span>2019 – 2023</span><i>CGPA 9.3 / 10.</i></li>
         </ol>
-        <div class="pr">Clarity in complexity · Systems over screens · Build to learn · Details that elevate</div>
       </div>
     </div>
     <div class="end" id="contact">
       <img class="px" id="endpx" src="../assets/stamp.webp" alt="" aria-hidden="true">
       <span class="k">05 · Contact</span>
-      <h2><span>Have a role</span><span>in mind? <mark>Let's talk.</mark></span></h2>
+      <h2><span>Have a role</span><span>in mind? <mark>Let’s talk.</mark></span></h2>
       <div class="row">
         <a class="mail" href="mailto:jasnoorsaini50@gmail.com">jasnoorsaini50@gmail.com</a>
         <button class="btn" type="button" id="copy">Copy email</button>
@@ -538,14 +543,14 @@ html.static .ly.l1x{transform:translateZ(0)} html.static .ly.l2x{transform:trans
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (function(){
-const L0 = 15, G1 = [1.25,.5], G2 = [4.66,.7];
+const L0 = 15, G1 = [1.25,.35], G2 = [4.66,.55];
 const R = t => t + (t>=G1[0]?G1[1]:0) + (t>=G2[0]?G2[1]:0);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasG = !!(window.gsap && window.ScrollTrigger);
 const root = document.documentElement;
 if (reduce || !hasG){ root.classList.add('static'); }
 const $ = s => document.querySelector(s);
-const mob = () => innerWidth <= 760;
+const mob = () => innerWidth <= 900;
 
 /* ---------- other works: nodes + captions ---------- */
 const OW = [
@@ -643,21 +648,23 @@ function drawPX(){
   if (P.pix < .02){ c.imageSmoothingEnabled=true; c.drawImage(art,0,0); }
   else { const b = 2 + P.pix*P.pix*46*DPR, tw=Math.max(2,Math.round(PW/b)), th=Math.max(2,Math.round(PH/b));
     tiny.width=tw; tiny.height=th; tctx.imageSmoothingEnabled=true; tctx.drawImage(art,0,0,tw,th); c.imageSmoothingEnabled=false; c.drawImage(tiny,0,0,tw,th,0,0,PW,PH); }
-  const {x0,x1,y0,y1}=BOX, pw=x1-x0, cell=Math.max(3, Math.round((5+P.pix*P.pix*34)*DPR)), ink = dark() ? '#EDEDE8' : INK;
-  const sq=(x,y,col,hollow)=>{ c.fillStyle=col; c.fillRect(x,y,cell-1,cell-1); if (hollow && cell>5) c.clearRect(x+cell*.3,y+cell*.3,cell*.36,cell*.36); };
-  const cols=Math.ceil(PW/cell), rows=Math.ceil(PH/cell), asm=P.asm;
+  // pixels gather in a few uneven clusters on the object's upper right, then thin out: no frame, no grain
+  const {x0,x1,y0,y1}=BOX, pw=x1-x0, ph=y1-y0, asm=P.asm, ink = dark() ? '#EDEDE8' : INK;
+  const cell=Math.round((7 + P.pix*P.pix*30)*DPR);
+  const sq=(x,y,col,hollow)=>{ c.fillStyle=col; c.fillRect(x+1,y+1,cell-2,cell-2); if (hollow && cell>8) c.clearRect(x+cell*.32,y+cell*.32,cell*.36,cell*.36); };
+  const blobs=[ [x1-pw*.10, y0+ph*.20, pw*.26, 1], [x1+pw*.04, y0+ph*.52, pw*.17, .8], [x0+pw*.58, y0+ph*.02, pw*.12, .6], [x1-pw*.02, y0+ph*.86, pw*.10, .45] ];
+  const cols=Math.ceil(PW/cell), rows=Math.ceil(PH/cell), edge=cell*1.5;
   for (let j=0;j<rows;j++) for (let i=0;i<cols;i++){
-    const x=i*cell, y=j*cell, cx=x+cell/2, cy=y+cell/2, h=hash(i,j), n=noise(i*.18,j*.18);
-    const inside = cx>x0 && cx<x1 && cy>y0 && cy<y1;
-    if (inside){
-      if (h > asm*1.15 - .1 + n*.1){ c.clearRect(x,y,cell,cell); continue; }
-      const er=(cx-(x0+pw*.55))/(pw*.45);
-      if (er>.2 && h < er*er*(.42 + P.pix*.4)*(n*.9+.3)){ c.clearRect(x,y,cell,cell); if (h<.2) sq(x,y, h<.11 ? ink : OR, hash(i+5,j)<.3); }
-    } else {
-      const dx = cx<x0 ? x0-cx : (cx>x1 ? cx-x1 : 0), dy = cy<y0 ? y0-cy : (cy>y1 ? cy-y1 : 0);
-      const d = Math.hypot(dx*(cx>x1?.9:1.8), dy*1.8)/pw, reach=.12;
-      if (d < reach){ const p = Math.pow(1-d/reach,2.2)*(cx>x0+pw*.5 ? .8 : .3)*(n>.42?1:.25)*asm;
-        if (h < p) sq(x,y, hash(i+7,j+3) < .62 ? ink : OR, hash(i+1,j+9)<.22); }
+    const x=i*cell, y=j*cell, cx=x+cell/2, cy=y+cell/2;
+    if (cx<edge || cy<edge || cx>PW-edge || cy>PH-edge) continue;
+    let pr=0; for (const [bx,by,br,bw] of blobs){ const d=Math.hypot(cx-bx,(cy-by)*1.15)/br; if (d<1) pr=Math.max(pr, Math.pow(1-d,1.7)*bw); }
+    if (pr<=0) continue;
+    const h=hash(i,j), n=noise(i*.33+3.1,j*.33);
+    const p = pr * (n>.45 ? .72 : .16) * asm;
+    if (h < p){
+      const inside = cx>x0 && cx<x1 && cy>y0 && cy<y1;
+      if (inside && hash(i+3,j+1) < .45) { c.clearRect(x,y,cell,cell); continue; }   // a bite out of the object
+      sq(x,y, hash(i+7,j+3) < .58 ? ink : OR, hash(i+1,j+9) < .18);
     }
   }
 }
@@ -782,7 +789,7 @@ function hud(t,L){
   chapA.forEach(a=>a.classList.toggle('on', (a.dataset.k||'').split(',').includes(String(k))));
   const sec = t/L*140, f = Math.floor((sec%1)*24), p2=n=>String(Math.floor(n)).padStart(2,'0');
   tc.innerHTML = SC[k][1]+'<br><span class="t">00:'+p2(sec/60)+':'+p2(sec%60)+':'+p2(f)+'</span>';
-  root.classList.toggle('started', t > .12);
+  root.toggleAttribute('data-started', t > .12); root.toggleAttribute('data-atend', k === 4);
   bar.style.transform='scaleX('+(t/L)+')';
 }
 
@@ -803,7 +810,7 @@ gsap.set(['#s2','#s4','#b-jio','#b-dpp','#b-sup','#b-xp'], {autoAlpha:0});
 gsap.set('#s3', {autoAlpha:0});
 gsap.set('#pgrow', {y:()=>vh(40), autoAlpha:0});
 gsap.set('#jiow', {y:()=>vh(30), autoAlpha:0});
-gsap.set(['#pgn','#jion'], {autoAlpha:0, x:()=>vw(4)});
+gsap.set(['#pgn','#jion'], {autoAlpha:0});
 gsap.set('#s2 .fr', {autoAlpha:0, scale:.92});
 gsap.set('#mfrow', {y:()=>vh(40), autoAlpha:0});
 gsap.set('#mfh .ln > span', {yPercent:105});
@@ -838,18 +845,29 @@ tl.fromTo('#s1cam', {scale:1, transformOrigin:pushOrigin}, {scale:()=>mob()?7:9,
   .to(P, {dots:1, fill:.92, duration:.45, ease:'power2.in', onUpdate:drawDots}, .72)
   .set('#s2', {autoAlpha:1}, 1.0)
   .set('#s1', {autoAlpha:0}, 1.17)
-  .to(P, {fill:0, dots:0, duration:.5, ease:'power2.out', onUpdate:drawDots}, 1.17)
+  .to(P, {fill:0, dots:0, duration:.25, ease:'power2.out', onUpdate:drawDots}, 1.17)
 
 /* --- 1.2 → 4.3  SELECTED WORK 01–02: the screens and the story, nothing else in the frame --- */
-tl.to('#pgrow', {y:0, autoAlpha:1, duration:.5, ease:'power3.out'}, 1.3)
-  .to('#pgn', {autoAlpha:1, x:0, duration:.35, ease:'power2.out'}, 1.5)
-  .to('#b-pg .fr', {autoAlpha:1, scale:1, duration:.25, ease:'power2.out'}, 1.75)
-  .fromTo('#pgscroll', {yPercent:0}, {yPercent:-58, duration:1.1, ease:'sine.inOut'}, 1.85)
-  .to(['#pgrow','#pgn'], {x:()=>-vw(60), autoAlpha:0, duration:.45, ease:'power2.in'}, 3.0)
+tl.fromTo('#pgrow .shot', {y:()=>vh(60), autoAlpha:0}, {y:0, autoAlpha:1, duration:.28, stagger:.07, ease:'power4.out'}, 1.3)
+  .set('#pgrow', {y:0, autoAlpha:1}, 1.3)
+  .fromTo('#pgn', {clipPath:'inset(0 100% 0 0)', autoAlpha:1, x:0}, {clipPath:'inset(0 0% 0 0)', duration:.22, ease:'power3.out'}, 1.45)
+  .to('#b-pg .fr', {autoAlpha:1, scale:1, duration:.15, ease:'power2.out'}, 1.6)
+  .fromTo('#pgscroll', {yPercent:0}, {yPercent:-34, duration:.35, ease:'power2.inOut'}, 1.7)
+  // prototype taps: home → subjects → chapters → player, hard cuts like a clickable prototype
+  .to('.proto .tap', {keyframes:[{opacity:1,scale:.6,duration:.04},{opacity:0,scale:1.4,duration:.08}]}, 2.1)
+  .set('.proto .st:nth-of-type(2)', {visibility:'visible'}, 2.16)
+  .to('.proto .tap', {keyframes:[{opacity:1,scale:.6,duration:.04},{opacity:0,scale:1.4,duration:.08}]}, 2.45)
+  .set('.proto .st:nth-of-type(3)', {visibility:'visible'}, 2.51)
+  .to('.proto .tap', {keyframes:[{opacity:1,scale:.6,duration:.04},{opacity:0,scale:1.4,duration:.08}]}, 2.8)
+  .set('.proto .st:nth-of-type(4)', {visibility:'visible'}, 2.86)
+  .to(['#pgrow','#pgn'], {x:()=>-vw(60), autoAlpha:0, duration:.3, ease:'power3.in'}, 3.0)
   .set('#b-jio', {autoAlpha:1}, 3.1)
-  .to('#jiow', {y:0, autoAlpha:1, duration:.5, ease:'power3.out'}, 3.15)
-  .to('#jion', {autoAlpha:1, x:0, duration:.35, ease:'power2.out'}, 3.35)
-  .to('#b-jio .fr', {autoAlpha:1, scale:1, duration:.25, ease:'power2.out'}, 3.55)
+  .to('#jiow', {y:0, autoAlpha:1, duration:.3, ease:'power4.out'}, 3.15)
+  .fromTo('#jion', {clipPath:'inset(0 100% 0 0)', autoAlpha:1, x:0}, {clipPath:'inset(0 0% 0 0)', duration:.22, ease:'power3.out'}, 3.3)
+  .fromTo('#b-jio .fr', {left:'2.5%', autoAlpha:1, scale:1}, {left:'2.5%', duration:.01}, 3.4)
+  .set('#b-jio .fr', {left:'35.5%'}, 3.7)
+  .set('#b-jio .fr', {left:'68.5%'}, 3.95)
+  .set('#b-jio .fr', {left:'35.5%'}, 4.15)
   .to('#jiow', {scale:1.05, duration:.7}, 3.5)
 
 /* --- 4.3 → 5.0  THE SLASH: the vine straightens into a diagonal cut that opens the next world --- */
@@ -932,12 +950,13 @@ if (ScrollTrigger.isTouch === 1) ScrollTrigger.normalizeScroll({allowNestedScrol
 tl.shiftChildren(G1[1], false, G1[0]);
 tl.shiftChildren(G2[1], false, R(G2[0]) - G2[1]);
 // chapter title cards, placed in the new held beats
-tl.fromTo('#h2s', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.25, ease:'power3.out'}, 1.25)
-  .to('#h2s', {autoAlpha:0, y:-40, duration:.22, ease:'power2.in'}, 1.62)
-  .fromTo('#h3s', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.25, ease:'power3.out'}, 5.35)
-  .to('#h3s', {autoAlpha:0, y:-40, duration:.22, ease:'power2.in'}, 5.72);
+tl.fromTo('#h2s', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.18, ease:'power3.out'}, 1.22)
+  .to('#h2s', {autoAlpha:0, y:-40, duration:.14, ease:'power2.in'}, 1.48)
+  .fromTo('#h3s', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.16, ease:'power3.out'}, 5.4)
+  .to('#h3s', {autoAlpha:0, y:-40, duration:.12, ease:'power2.in'}, 5.62);
 const st = ScrollTrigger.create({ trigger:'#film', start:'top top', end:'bottom bottom', scrub: matchMedia('(pointer:fine)').matches ? 1 : .9, animation:tl, invalidateOnRefresh:true,
-  onUpdate: self => hud(tl.time(), L) });
+  });
+tl.eventCallback('onUpdate', ()=>hud(tl.time(), L));
 
 /* chapter jumps glide to the exact moment on the timeline */
 function toTime(t){ const y = st.start + (st.end - st.start) * (t / L); window.lenis ? lenis.scrollTo(y, {duration:1.6}) : scrollTo({top:y, behavior:'smooth'}); }
