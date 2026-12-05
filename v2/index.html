@@ -630,21 +630,23 @@ function drawPX(){
   if (P.pix < .02){ c.imageSmoothingEnabled=true; c.drawImage(art,0,0); }
   else { const b = 2 + P.pix*P.pix*46*DPR, tw=Math.max(2,Math.round(PW/b)), th=Math.max(2,Math.round(PH/b));
     tiny.width=tw; tiny.height=th; tctx.imageSmoothingEnabled=true; tctx.drawImage(art,0,0,tw,th); c.imageSmoothingEnabled=false; c.drawImage(tiny,0,0,tw,th,0,0,PW,PH); }
-  const {x0,x1,y0,y1}=BOX, pw=x1-x0, cell=Math.max(3, Math.round((5+P.pix*P.pix*34)*DPR)), ink = dark() ? '#EDEDE8' : INK;
-  const sq=(x,y,col,hollow)=>{ c.fillStyle=col; c.fillRect(x,y,cell-1,cell-1); if (hollow && cell>5) c.clearRect(x+cell*.3,y+cell*.3,cell*.36,cell*.36); };
-  const cols=Math.ceil(PW/cell), rows=Math.ceil(PH/cell), asm=P.asm;
+  // pixels gather in a few uneven clusters on the object's upper right, then thin out: no frame, no grain
+  const {x0,x1,y0,y1}=BOX, pw=x1-x0, ph=y1-y0, asm=P.asm, ink = dark() ? '#EDEDE8' : INK;
+  const cell=Math.round((7 + P.pix*P.pix*30)*DPR);
+  const sq=(x,y,col,hollow)=>{ c.fillStyle=col; c.fillRect(x+1,y+1,cell-2,cell-2); if (hollow && cell>8) c.clearRect(x+cell*.32,y+cell*.32,cell*.36,cell*.36); };
+  const blobs=[ [x1-pw*.10, y0+ph*.20, pw*.26, 1], [x1+pw*.04, y0+ph*.52, pw*.17, .8], [x0+pw*.58, y0+ph*.02, pw*.12, .6], [x1-pw*.02, y0+ph*.86, pw*.10, .45] ];
+  const cols=Math.ceil(PW/cell), rows=Math.ceil(PH/cell), edge=cell*1.5;
   for (let j=0;j<rows;j++) for (let i=0;i<cols;i++){
-    const x=i*cell, y=j*cell, cx=x+cell/2, cy=y+cell/2, h=hash(i,j), n=noise(i*.18,j*.18);
-    const inside = cx>x0 && cx<x1 && cy>y0 && cy<y1;
-    if (inside){
-      if (h > asm*1.15 - .1 + n*.1){ c.clearRect(x,y,cell,cell); continue; }
-      const er=(cx-(x0+pw*.55))/(pw*.45);
-      if (er>.2 && h < er*er*(.42 + P.pix*.4)*(n*.9+.3)){ c.clearRect(x,y,cell,cell); if (h<.2) sq(x,y, h<.11 ? ink : OR, hash(i+5,j)<.3); }
-    } else {
-      const dx = cx<x0 ? x0-cx : (cx>x1 ? cx-x1 : 0), dy = cy<y0 ? y0-cy : (cy>y1 ? cy-y1 : 0);
-      const d = Math.hypot(dx*(cx>x1?.9:1.8), dy*1.8)/pw, reach=.12;
-      if (d < reach){ const p = Math.pow(1-d/reach,2.2)*(cx>x0+pw*.5 ? .8 : .3)*(n>.42?1:.25)*asm;
-        if (h < p) sq(x,y, hash(i+7,j+3) < .62 ? ink : OR, hash(i+1,j+9)<.22); }
+    const x=i*cell, y=j*cell, cx=x+cell/2, cy=y+cell/2;
+    if (cx<edge || cy<edge || cx>PW-edge || cy>PH-edge) continue;
+    let pr=0; for (const [bx,by,br,bw] of blobs){ const d=Math.hypot(cx-bx,(cy-by)*1.15)/br; if (d<1) pr=Math.max(pr, Math.pow(1-d,1.7)*bw); }
+    if (pr<=0) continue;
+    const h=hash(i,j), n=noise(i*.33+3.1,j*.33);
+    const p = pr * (n>.45 ? .72 : .16) * asm;
+    if (h < p){
+      const inside = cx>x0 && cx<x1 && cy>y0 && cy<y1;
+      if (inside && hash(i+3,j+1) < .45) { c.clearRect(x,y,cell,cell); continue; }   // a bite out of the object
+      sq(x,y, hash(i+7,j+3) < .58 ? ink : OR, hash(i+1,j+9) < .18);
     }
   }
 }
